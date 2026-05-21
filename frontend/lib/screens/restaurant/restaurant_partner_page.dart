@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'dart:typed_data';
 import 'dart:async';
+import 'dart:ui';
 import 'package:image_picker/image_picker.dart';
 import '../../utils/responsive.dart';
 import '../../models/models.dart';
@@ -152,6 +153,9 @@ class PartnerFormProvider extends ChangeNotifier {
 
       debugPrint('Restaurant registered successfully');
 
+      // Wait 10 seconds before moving to the next screen
+      await Future.delayed(const Duration(seconds: 10));
+
       isLoading = false;
       isSubmitted = true;
       notifyListeners();
@@ -204,10 +208,10 @@ class PartnerFormProvider extends ChangeNotifier {
 // ─────────────────────────────────────────────────────────
 // CONSTANTS
 // ─────────────────────────────────────────────────────────
-const _zomato = Color(0xFF00A651);
-const _zomaLight = Color(0xFFE8F5E9);
-const _grey = Color(0xFF757575);
-const _border = Color(0xFFE0E0E0);
+const _zomato = Color(0xFFEF3F2F);
+const _zomaLight = Color(0xFFFEECEB);
+const _grey = Color(0xFF777777);
+const _border = Color(0xFFE5E5E5);
 
 // ─────────────────────────────────────────────────────────
 // MAIN SCREEN
@@ -233,15 +237,28 @@ class _RestaurantPartnerView extends StatelessWidget {
     final provider = context.watch<PartnerFormProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF8F8F8),
       body: provider.isSubmitted
           ? _SuccessView(onReset: () => provider.reset())
           : SingleChildScrollView(
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _HeroSection(),
-                  _StepperHeader(currentStep: provider.currentStep),
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      const _HeroSection(),
+                      Positioned(
+                        left: R.wp(4.5),
+                        right: R.wp(4.5),
+                        bottom: -R.hp(3.0),
+                        child: _StepperHeader(currentStep: provider.currentStep),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: R.hp(4.0)),
                   _FormBody(provider: provider),
+                  SizedBox(height: R.hp(6.0)),
                 ],
               ),
             ),
@@ -271,94 +288,161 @@ class _HeroSection extends StatelessWidget {
     R.init(context);
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.fromLTRB(R.wp(6.0), R.hp(6.0), R.wp(6.0), R.hp(5.0)),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [_zomato, Color(0xFF4CAF50)],
+          colors: [Color(0xFF090909), Color(0xFF171717), Color(0xFF3A0B0B)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(34.0),
+          bottomRight: Radius.circular(34.0),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 40.0,
+            offset: Offset(0, 18.0),
+          ),
+        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
         children: [
-          // Back button
-          GestureDetector(
-            onTap: () => _backToLogin(context),
+          // Glowing blob top right
+          Positioned(
+            right: -R.wp(15.0),
+            top: -R.hp(5.0),
             child: Container(
-              padding: EdgeInsets.symmetric(
-                  horizontal: R.wp(3.0), vertical: R.hp(1.0)),
+              width: R.wp(50.0),
+              height: R.wp(50.0),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(R.wp(2.0)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.arrow_back_ios,
-                      color: Colors.white, size: R.wp(4.0)),
-                  Text('Back',
-                      style:
-                          TextStyle(color: Colors.white, fontSize: R.sp(3.5))),
-                ],
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    const Color(0xFFEF3F2F).withOpacity(0.38),
+                    const Color(0xFFEF3F2F).withOpacity(0),
+                  ],
+                ),
               ),
             ),
           ),
-          SizedBox(height: R.hp(3.0)),
-          // Badge
-          Container(
-            padding: EdgeInsets.symmetric(
-                horizontal: R.wp(3.0), vertical: R.hp(0.8)),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(20),
+          // Glowing blob bottom left
+          Positioned(
+            left: -R.wp(10.0),
+            bottom: R.hp(2.0),
+            child: Container(
+              width: R.wp(35.0),
+              height: R.wp(35.0),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    Colors.white.withOpacity(0.08),
+                    Colors.white.withOpacity(0),
+                  ],
+                ),
+              ),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+          ),
+          // Content
+          Padding(
+            padding: EdgeInsets.fromLTRB(R.wp(6.0), R.hp(5.0), R.wp(6.0), R.hp(7.0)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.restaurant, color: Colors.white, size: R.wp(4.5)),
-                SizedBox(width: R.wp(2.0)),
+                // Back button (glass pill)
+                GestureDetector(
+                  onTap: () => _backToLogin(context),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(999),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: R.wp(3.5), vertical: R.hp(1.0)),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: Colors.white.withOpacity(0.14)),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.arrow_back_ios_new,
+                                color: Colors.white, size: R.wp(3.5)),
+                            SizedBox(width: R.wp(1.5)),
+                            Text('Back',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: R.sp(3.5),
+                                    fontWeight: FontWeight.bold)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: R.hp(3.0)),
+                // Red/white glass badge
+                Container(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: R.wp(3.2), vertical: R.hp(1.0)),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEF3F2F).withOpacity(0.18),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: const Color(0xFFEF3F2F).withOpacity(0.28)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.restaurant, color: Colors.white, size: R.wp(4.0)),
+                      SizedBox(width: R.wp(2.0)),
+                      Text(
+                        'Restaurant Partner Program',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: R.sp(3.0),
+                            fontWeight: FontWeight.w800),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: R.hp(2.0)),
                 Text(
-                  'Restaurant Partner Program',
+                  'Partner with BiteX99.in',
                   style: TextStyle(
-                      color: Colors.white,
-                      fontSize: R.sp(3.2),
-                      fontWeight: FontWeight.w600),
+                    color: Colors.white,
+                    fontSize: R.sp(8.0),
+                    fontWeight: FontWeight.w900,
+                    height: 1.1,
+                    letterSpacing: -0.8,
+                  ),
+                ),
+                SizedBox(height: R.hp(1.0)),
+                Text(
+                  'Grow your restaurant business with online orders, local reach, and smart delivery support.',
+                  style: TextStyle(
+                    color: Colors.white.withOpacity(0.78),
+                    fontSize: R.sp(3.8),
+                    height: 1.5,
+                  ),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(height: R.hp(3.0)),
+                // Stats row with translucent glass cards
+                Row(
+                  children: [
+                    Expanded(child: _statBadge('10,000+', 'Restaurants')),
+                    SizedBox(width: R.wp(2.5)),
+                    Expanded(child: _statBadge('5 Lakh+', 'Orders/month')),
+                    SizedBox(width: R.wp(2.5)),
+                    Expanded(child: _statBadge('Zero', 'Setup Fee')),
+                  ],
                 ),
               ],
             ),
-          ),
-          SizedBox(height: R.hp(2.0)),
-          Text(
-            'Partner with Us',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: R.sp(8.5),
-              fontWeight: FontWeight.w900,
-              height: 1.1,
-            ),
-          ),
-          SizedBox(height: R.hp(1.0)),
-          Text(
-            'Grow your restaurant business with us.\nReach thousands of hungry customers in your town.',
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.9),
-              fontSize: R.sp(4.0),
-              height: 1.5,
-            ),
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-          ),
-          SizedBox(height: R.hp(3.0)),
-          // Stats row
-          Row(
-            children: [
-              _statBadge('10,000+', 'Restaurants'),
-              SizedBox(width: R.wp(4.0)),
-              _statBadge('5 Lakh+', 'Orders/month'),
-              SizedBox(width: R.wp(4.0)),
-              _statBadge('Zero', 'Setup Fee'),
-            ],
           ),
         ],
       ),
@@ -366,18 +450,43 @@ class _HeroSection extends StatelessWidget {
   }
 
   Widget _statBadge(String value, String label) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(value,
-            style: TextStyle(
-                color: Colors.white,
-                fontSize: R.sp(4.5),
-                fontWeight: FontWeight.bold)),
-        Text(label,
-            style: TextStyle(
-                color: Colors.white.withOpacity(0.8), fontSize: R.sp(3.0))),
-      ],
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(18),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: R.wp(2.0), vertical: R.hp(1.5)),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.10),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: Colors.white.withOpacity(0.10)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                value,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: R.sp(4.2),
+                  fontWeight: FontWeight.w900,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: R.hp(0.5)),
+              Text(
+                label,
+                style: TextStyle(
+                  color: Colors.white.withOpacity(0.68),
+                  fontSize: R.sp(2.6),
+                  fontWeight: FontWeight.w600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -395,8 +504,18 @@ class _StepperHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     R.init(context);
     return Container(
-      color: Colors.white,
-      padding: EdgeInsets.symmetric(vertical: R.hp(2.5), horizontal: R.wp(6.0)),
+      padding: EdgeInsets.symmetric(vertical: R.hp(2.0), horizontal: R.wp(4.0)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24.0),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 24.0,
+            offset: const Offset(0, 10.0),
+          ),
+        ],
+      ),
       child: Row(
         children: List.generate(_steps.length * 2 - 1, (i) {
           if (i.isOdd) {
@@ -404,9 +523,10 @@ class _StepperHeader extends StatelessWidget {
             int stepBefore = i ~/ 2;
             bool done = currentStep > stepBefore;
             return Expanded(
-              child: Container(
-                height: 2,
-                color: done ? _zomato : _border,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 300),
+                height: 2.5,
+                color: done ? const Color(0xFFEF3F2F) : const Color(0xFFE5E5E5),
               ),
             );
           }
@@ -414,6 +534,7 @@ class _StepperHeader extends StatelessWidget {
           final done = currentStep > step;
           final active = currentStep == step;
           return Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
@@ -422,13 +543,17 @@ class _StepperHeader extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: done
-                      ? _zomato
+                      ? const Color(0xFF0F0F0F)
                       : active
-                          ? _zomaLight
-                          : Colors.grey.shade100,
+                          ? const Color(0xFFEF3F2F)
+                          : const Color(0xFFF8F8F8),
                   border: Border.all(
-                    color: done || active ? _zomato : _border,
-                    width: 2,
+                    color: done
+                        ? const Color(0xFF0F0F0F)
+                        : active
+                            ? const Color(0xFFEF3F2F)
+                            : const Color(0xFFE5E5E5),
+                    width: 2.0,
                   ),
                 ),
                 child: Center(
@@ -437,20 +562,24 @@ class _StepperHeader extends StatelessWidget {
                       : Text(
                           '${step + 1}',
                           style: TextStyle(
-                            color: active ? _zomato : _grey,
-                            fontWeight: FontWeight.bold,
+                            color: active ? Colors.white : const Color(0xFF777777),
+                            fontWeight: FontWeight.w800,
                             fontSize: R.sp(3.5),
                           ),
                         ),
                 ),
               ),
-              SizedBox(height: R.hp(0.5)),
+              SizedBox(height: R.hp(0.8)),
               Text(
                 _steps[step],
                 style: TextStyle(
                   fontSize: R.sp(3.0),
-                  color: active || done ? _zomato : _grey,
-                  fontWeight: active ? FontWeight.bold : FontWeight.normal,
+                  color: done
+                      ? const Color(0xFF0F0F0F)
+                      : active
+                          ? const Color(0xFFEF3F2F)
+                          : const Color(0xFF777777),
+                  fontWeight: active || done ? FontWeight.w800 : FontWeight.normal,
                 ),
               ),
             ],
@@ -719,20 +848,20 @@ class _Step2State extends State<_Step2> {
                       .toList(),
                   child: Container(
                     width: double.infinity,
-                    constraints: BoxConstraints(minHeight: R.hp(7.5)),
+                    constraints: BoxConstraints(minHeight: R.hp(6.0)),
                     padding: EdgeInsets.symmetric(
                       horizontal: R.wp(4.0),
                       vertical: R.hp(1.6),
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(R.wp(3.0)),
-                      border: Border.all(color: _border),
+                      color: const Color(0xFFFAFAFA),
+                      borderRadius: BorderRadius.circular(17.0),
+                      border: Border.all(color: const Color(0xFFE7E7E7)),
                     ),
                     child: Row(
                       children: [
                         Icon(Icons.restaurant_menu_outlined,
-                            color: _grey, size: R.wp(5.5)),
+                            color: const Color(0xFFEF3F2F), size: R.wp(5.0)),
                         SizedBox(width: R.wp(2.5)),
                         Expanded(
                           child: Text(
@@ -742,14 +871,14 @@ class _Step2State extends State<_Step2> {
                             style: TextStyle(
                               color: _selectedCuisines.isEmpty
                                   ? Colors.grey.shade400
-                                  : Colors.black87,
-                              fontSize: R.sp(4.0),
+                                  : const Color(0xFF151515),
+                              fontSize: R.sp(3.8),
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const Icon(Icons.keyboard_arrow_down, color: _grey),
+                        const Icon(Icons.keyboard_arrow_down, color: Color(0xFF777777)),
                       ],
                     ),
                   ),
@@ -799,6 +928,60 @@ class _Step2State extends State<_Step2> {
 }
 
 // ─────────────────────────────────────────────────────────
+// DASHED BORDER PAINTER
+// ─────────────────────────────────────────────────────────
+class _DashedBorderPainter extends CustomPainter {
+  final Color color;
+  final double strokeWidth;
+  final double gap;
+  final double dash;
+  final double radius;
+
+  _DashedBorderPainter({
+    required this.color,
+    this.strokeWidth = 1.5,
+    this.gap = 4.0,
+    this.dash = 6.0,
+    this.radius = 16.0,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke;
+
+    final path = Path()
+      ..addRRect(RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, 0, size.width, size.height),
+        Radius.circular(radius),
+      ));
+
+    final dashPath = Path();
+    double distance = 0.0;
+    for (final metric in path.computeMetrics()) {
+      while (distance < metric.length) {
+        dashPath.addPath(
+          metric.extractPath(distance, distance + dash),
+          Offset.zero,
+        );
+        distance += dash + gap;
+      }
+    }
+    canvas.drawPath(dashPath, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) =>
+      color != oldDelegate.color ||
+      strokeWidth != oldDelegate.strokeWidth ||
+      gap != oldDelegate.gap ||
+      dash != oldDelegate.dash ||
+      radius != oldDelegate.radius;
+}
+
+// ─────────────────────────────────────────────────────────
 // STEP 3 — Upload
 // ─────────────────────────────────────────────────────────
 class _Step3 extends StatelessWidget {
@@ -816,22 +999,16 @@ class _Step3 extends StatelessWidget {
           // Upload area
           GestureDetector(
             onTap: () => provider.pickImage(),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              width: double.infinity,
-              height: R.hp(28.0),
-              decoration: BoxDecoration(
-                color: provider.imageBytes != null ? Colors.black : _zomaLight,
-                borderRadius: BorderRadius.circular(R.wp(4.0)),
-                border: Border.all(
-                  color: provider.imageBytes != null ? _zomato : _border,
-                  width: 2,
-                  strokeAlign: BorderSide.strokeAlignInside,
-                ),
-              ),
-              child: provider.imageBytes != null
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(R.wp(4.0) - 2),
+            child: provider.imageBytes != null
+                ? Container(
+                    width: double.infinity,
+                    height: R.hp(25.0),
+                    decoration: BoxDecoration(
+                      color: Colors.black,
+                      borderRadius: BorderRadius.circular(22.0),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(22.0),
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
@@ -865,36 +1042,58 @@ class _Step3 extends StatelessWidget {
                           ),
                         ],
                       ),
-                    )
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: R.wp(18.0),
-                          height: R.wp(18.0),
-                          decoration: BoxDecoration(
-                            color: _zomato.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(Icons.add_photo_alternate_outlined,
-                              color: _zomato, size: R.wp(9.0)),
-                        ),
-                        SizedBox(height: R.hp(2.0)),
-                        Text(
-                          'Tap to upload restaurant photo',
-                          style: TextStyle(
-                              fontSize: R.sp(4.0),
-                              fontWeight: FontWeight.w600,
-                              color: _zomato),
-                        ),
-                        SizedBox(height: R.hp(0.8)),
-                        Text(
-                          'JPG, PNG supported • Max 10MB',
-                          style: TextStyle(fontSize: R.sp(3.2), color: _grey),
-                        ),
-                      ],
                     ),
-            ),
+                  )
+                : CustomPaint(
+                    painter: _DashedBorderPainter(
+                      color: const Color(0xFFEF3F2F).withOpacity(0.38),
+                      radius: 22.0,
+                      strokeWidth: 1.5,
+                    ),
+                    child: Container(
+                      width: double.infinity,
+                      height: R.hp(25.0),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEF3F2F).withOpacity(0.04),
+                        borderRadius: BorderRadius.circular(22.0),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: R.wp(15.0),
+                            height: R.wp(15.0),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEF3F2F).withOpacity(0.12),
+                              borderRadius: BorderRadius.circular(16.0),
+                            ),
+                            child: const Icon(
+                              Icons.add_photo_alternate_outlined,
+                              color: Color(0xFFEF3F2F),
+                              size: 30.0,
+                            ),
+                          ),
+                          SizedBox(height: R.hp(2.0)),
+                          Text(
+                            'Tap to upload restaurant photo',
+                            style: TextStyle(
+                              fontSize: R.sp(3.8),
+                              fontWeight: FontWeight.bold,
+                              color: const Color(0xFF151515),
+                            ),
+                          ),
+                          SizedBox(height: R.hp(0.8)),
+                          const Text(
+                            'JPG, PNG supported • Max 10MB',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF777777),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
           ),
           if (provider.imageName != null) ...[
             SizedBox(height: R.hp(1.5)),
@@ -902,20 +1101,20 @@ class _Step3 extends StatelessWidget {
               padding: EdgeInsets.symmetric(
                   horizontal: R.wp(4.0), vertical: R.hp(1.0)),
               decoration: BoxDecoration(
-                color: Colors.green.shade50,
-                borderRadius: BorderRadius.circular(R.wp(2.0)),
-                border: Border.all(color: Colors.green.shade200),
+                color: const Color(0xFFEF3F2F).withOpacity(0.06),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFFEF3F2F).withOpacity(0.18)),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.check_circle,
-                      color: Colors.green, size: R.wp(5.5)),
+                  const Icon(Icons.check_circle,
+                      color: Color(0xFFEF3F2F), size: 20),
                   SizedBox(width: R.wp(2.0)),
                   Expanded(
                     child: Text(
                       provider.imageName!,
-                      style: TextStyle(
-                          fontSize: R.sp(3.5), color: Colors.green.shade700),
+                      style: const TextStyle(
+                          fontSize: 13, color: Color(0xFF151515), fontWeight: FontWeight.w600),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -929,23 +1128,23 @@ class _Step3 extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(R.wp(4.5)),
             decoration: BoxDecoration(
-              color: Colors.amber.shade50,
-              borderRadius: BorderRadius.circular(R.wp(3.0)),
-              border: Border.all(color: Colors.amber.shade200),
+              color: const Color(0xFFFAFAFA),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFFE5E5E5)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    Icon(Icons.lightbulb_outline,
-                        color: Colors.amber.shade700, size: R.wp(5.0)),
+                    const Icon(Icons.lightbulb_outline,
+                        color: Color(0xFFEF3F2F), size: 20),
                     SizedBox(width: R.wp(2.0)),
                     Text('Photo Tips',
                         style: TextStyle(
-                            fontSize: R.sp(4.0),
+                            fontSize: R.sp(3.8),
                             fontWeight: FontWeight.bold,
-                            color: Colors.amber.shade800)),
+                            color: const Color(0xFF151515))),
                   ],
                 ),
                 SizedBox(height: R.hp(1.0)),
@@ -958,15 +1157,16 @@ class _Step3 extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('• ',
+                          const Text('• ',
                               style: TextStyle(
-                                  fontSize: R.sp(3.5),
-                                  color: Colors.amber.shade700)),
+                                  fontSize: 14,
+                                  color: Color(0xFFEF3F2F),
+                                  fontWeight: FontWeight.bold)),
                           Expanded(
                               child: Text(tip,
-                                  style: TextStyle(
-                                      fontSize: R.sp(3.5),
-                                      color: Colors.amber.shade800))),
+                                  style: const TextStyle(
+                                      fontSize: 13,
+                                      color: Color(0xFF777777)))),
                         ],
                       ),
                     )),
@@ -1014,23 +1214,28 @@ class _ReviewCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(R.wp(5.0)),
       decoration: BoxDecoration(
-        color: Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(R.wp(3.5)),
-        border: Border.all(color: _border),
+        color: const Color(0xFFFAFAFA),
+        borderRadius: BorderRadius.circular(16.0),
+        border: Border.all(color: const Color(0xFFE5E5E5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.summarize_outlined, color: _zomato, size: R.wp(5.5)),
+              Icon(Icons.summarize_outlined, color: const Color(0xFFEF3F2F), size: R.wp(5.5)),
               SizedBox(width: R.wp(2.0)),
-              Text('Application Summary',
-                  style: TextStyle(
-                      fontSize: R.sp(4.2), fontWeight: FontWeight.bold)),
+              Text(
+                'Application Summary',
+                style: TextStyle(
+                  fontSize: R.sp(4.2),
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF151515),
+                ),
+              ),
             ],
           ),
-          Divider(height: R.hp(2.5), color: _border),
+          Divider(height: R.hp(2.5), color: const Color(0xFFE5E5E5)),
           _reviewRow('Restaurant', provider.restaurantName),
           _reviewRow('Owner', provider.ownerName),
           _reviewRow('Location', provider.location),
@@ -1052,16 +1257,22 @@ class _ReviewCard extends StatelessWidget {
         children: [
           SizedBox(
             width: R.wp(28.0),
-            child:
-                Text(key, style: TextStyle(fontSize: R.sp(3.5), color: _grey)),
+            child: Text(
+              key,
+              style: TextStyle(
+                fontSize: R.sp(3.5),
+                color: const Color(0xFF777777),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
           Expanded(
             child: Text(
               value.isEmpty ? '—' : value,
               style: TextStyle(
                 fontSize: R.sp(3.5),
-                fontWeight: FontWeight.w600,
-                color: value.isEmpty ? Colors.grey.shade400 : Colors.black87,
+                fontWeight: FontWeight.w700,
+                color: value.isEmpty ? const Color(0xFF777777).withOpacity(0.5) : const Color(0xFF1F1F1F),
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -1083,8 +1294,24 @@ class _SubmitButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     R.init(context);
-    return SizedBox(
-      height: R.hp(7.5),
+    return Container(
+      width: double.infinity,
+      height: 54.0,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18.0),
+        gradient: const LinearGradient(
+          colors: [Color(0xFFEF3F2F), Color(0xFFC91F1F)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFEF3F2F).withOpacity(0.28),
+            blurRadius: 28.0,
+            offset: const Offset(0, 12.0),
+          ),
+        ],
+      ),
       child: ElevatedButton(
         onPressed: provider.isLoading
             ? null
@@ -1092,29 +1319,38 @@ class _SubmitButton extends StatelessWidget {
                 await provider.submit(context);
               },
         style: ElevatedButton.styleFrom(
-          backgroundColor: _zomato,
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(R.wp(3.0))),
-          elevation: 0,
+            borderRadius: BorderRadius.circular(18.0),
+          ),
+          padding: EdgeInsets.zero,
         ),
         child: provider.isLoading
             ? SizedBox(
                 width: R.wp(5.5),
                 height: R.wp(5.5),
                 child: const CircularProgressIndicator(
-                    color: Colors.white, strokeWidth: 2.5),
+                  color: Colors.white,
+                  strokeWidth: 2.5,
+                ),
               )
             : FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.send_rounded, size: R.wp(5.5)),
+                    Icon(Icons.send_rounded, size: R.wp(5.0), color: Colors.white),
                     SizedBox(width: R.wp(2.0)),
-                    Text('Submit Application',
-                        style: TextStyle(
-                            fontSize: R.sp(4.2), fontWeight: FontWeight.bold)),
+                    Text(
+                      'Submit Application',
+                      style: TextStyle(
+                        fontSize: R.sp(4.0),
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -1136,76 +1372,115 @@ class _SuccessView extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         children: [
-          // Coloured top
+          // Dark gradient top header
           Container(
             width: double.infinity,
-            height: R.hp(35.0),
+            height: R.hp(38.0),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [_zomato, Color(0xFFFF6B6B)],
+                colors: [Color(0xFF090909), Color(0xFF171717), Color(0xFF3A0B0B)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(34.0),
+                bottomRight: Radius.circular(34.0),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 30.0,
+                  offset: Offset(0, 15.0),
+                ),
+              ],
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  width: R.wp(22.0),
-                  height: R.wp(22.0),
+                  width: R.wp(20.0),
+                  height: R.wp(20.0),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 20,
-                          spreadRadius: 4)
+                        color: const Color(0xFFEF3F2F).withOpacity(0.2),
+                        blurRadius: 24.0,
+                        spreadRadius: 2,
+                      )
                     ],
                   ),
-                  child: Icon(Icons.check_rounded,
-                      color: _zomato, size: R.wp(13.0)),
+                  child: const Center(
+                    child: Icon(
+                      Icons.check_rounded,
+                      color: Color(0xFFEF3F2F),
+                      size: 44.0,
+                    ),
+                  ),
                 ),
                 SizedBox(height: R.hp(2.5)),
-                Text('Application Submitted!',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: R.sp(6.5),
-                        fontWeight: FontWeight.bold)),
-                SizedBox(height: R.hp(1.0)),
                 Text(
-                  'We\'ll review your application\nand contact you within 48 hours.',
+                  'Application Submitted',
                   style: TextStyle(
-                      color: Colors.white.withOpacity(0.9),
-                      fontSize: R.sp(4.0)),
-                  textAlign: TextAlign.center,
+                    color: Colors.white,
+                    fontSize: R.sp(6.5),
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -0.5,
+                  ),
+                ),
+                SizedBox(height: R.hp(1.0)),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: R.wp(8.0)),
+                  child: Text(
+                    'Our team will verify your restaurant details and contact you soon.',
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.78),
+                      fontSize: R.sp(3.8),
+                      height: 1.4,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ],
             ),
           ),
           Padding(
-            padding: EdgeInsets.all(R.wp(6.0)),
+            padding: EdgeInsets.symmetric(horizontal: R.wp(6.0), vertical: R.hp(4.0)),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: R.hp(2.0)),
+                Text(
+                  'Next Steps',
+                  style: TextStyle(
+                    fontSize: R.sp(4.5),
+                    fontWeight: FontWeight.w900,
+                    color: const Color(0xFF151515),
+                  ),
+                ),
+                SizedBox(height: R.hp(2.5)),
                 // Next steps
                 ...[
                   (
-                    'Our team will review your application',
+                    'Our team will review your application details',
                     Icons.search,
-                    Colors.blue
+                    const Color(0xFFEF3F2F)
                   ),
                   (
-                    'You\'ll receive a verification call',
+                    'You\'ll receive a verification call from us',
                     Icons.call,
-                    Colors.green
+                    const Color(0xFF0F0F0F)
                   ),
                   (
-                    'Onboarding & menu setup support',
+                    'Onboarding setup and digital menu configuration',
                     Icons.restaurant_menu,
-                    Colors.orange
+                    const Color(0xFFEF3F2F)
                   ),
-                  ('Start receiving orders!', Icons.delivery_dining, _zomato),
+                  (
+                    'Go live & start receiving customer orders!',
+                    Icons.delivery_dining,
+                    const Color(0xFF0F0F0F)
+                  ),
                 ].indexed.map(((int, (String, IconData, Color)) entry) {
                   final (i, (title, icon, color)) = entry;
                   return Padding(
@@ -1216,44 +1491,67 @@ class _SuccessView extends StatelessWidget {
                           width: R.wp(12.0),
                           height: R.wp(12.0),
                           decoration: BoxDecoration(
-                              color: color.withOpacity(0.12),
-                              shape: BoxShape.circle),
+                            color: color.withOpacity(0.08),
+                            shape: BoxShape.circle,
+                          ),
                           child: Center(
-                              child: Icon(icon, color: color, size: R.wp(6.0))),
+                            child: Icon(icon, color: color, size: R.wp(5.5)),
+                          ),
                         ),
                         SizedBox(width: R.wp(4.0)),
                         Expanded(
-                            child: Text(title,
-                                style: TextStyle(
-                                    fontSize: R.sp(4.0),
-                                    fontWeight: FontWeight.w500))),
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              fontSize: R.sp(3.8),
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF1F1F1F),
+                            ),
+                          ),
+                        ),
                         Container(
                           width: R.wp(7.0),
                           height: R.wp(7.0),
                           decoration: BoxDecoration(
-                              color: Colors.grey.shade100,
-                              shape: BoxShape.circle),
+                            color: const Color(0xFFF8F8F8),
+                            shape: BoxShape.circle,
+                            border: Border.all(color: const Color(0xFFE5E5E5)),
+                          ),
                           child: Center(
-                              child: Text('${i + 1}',
-                                  style: TextStyle(
-                                      fontSize: R.sp(3.5),
-                                      fontWeight: FontWeight.bold,
-                                      color: _grey))),
+                            child: Text(
+                              '${i + 1}',
+                              style: TextStyle(
+                                fontSize: R.sp(3.2),
+                                fontWeight: FontWeight.w900,
+                                color: const Color(0xFF777777),
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),
                   );
                 }),
-                SizedBox(height: R.hp(2.0)),
+                SizedBox(height: R.hp(3.0)),
                 _PrimaryButton(
-                    label: 'Submit Another Application',
-                    icon: Icons.add_business,
-                    onTap: onReset),
+                  label: 'Submit Another Application',
+                  icon: Icons.add_business,
+                  onTap: onReset,
+                ),
                 SizedBox(height: R.hp(2.0)),
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text('Go Back to App',
-                      style: TextStyle(fontSize: R.sp(4.0), color: _zomato)),
+                SizedBox(
+                  width: double.infinity,
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(
+                      'Back to Home',
+                      style: TextStyle(
+                        fontSize: R.sp(4.0),
+                        color: const Color(0xFFEF3F2F),
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -1280,27 +1578,44 @@ class _StepCard extends StatelessWidget {
   Widget build(BuildContext context) {
     R.init(context);
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: R.wp(5.0), vertical: R.hp(2.5)),
+      margin: EdgeInsets.only(
+        left: R.wp(4.5),
+        right: R.wp(4.5),
+        bottom: R.hp(12.0),
+      ),
       padding: EdgeInsets.all(R.wp(5.5)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(R.wp(4.0)),
+        borderRadius: BorderRadius.circular(28.0),
+        border: Border.all(color: const Color(0x0A000000)),
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 20,
-              offset: const Offset(0, 4)),
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 38.0,
+            offset: const Offset(0, 16.0),
+          ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(stepTitle,
-              style:
-                  TextStyle(fontSize: R.sp(5.5), fontWeight: FontWeight.bold)),
-          SizedBox(height: R.hp(0.5)),
-          Text(stepSubtitle,
-              style: TextStyle(fontSize: R.sp(3.5), color: _grey)),
+          Text(
+            stepTitle,
+            style: TextStyle(
+              fontSize: R.sp(5.5),
+              fontWeight: FontWeight.w900,
+              color: const Color(0xFF151515),
+              letterSpacing: -0.3,
+            ),
+          ),
+          SizedBox(height: R.hp(0.8)),
+          Text(
+            stepSubtitle,
+            style: TextStyle(
+              fontSize: R.sp(3.5),
+              color: const Color(0xFF777777),
+            ),
+          ),
           SizedBox(height: R.hp(2.5)),
           child,
         ],
@@ -1319,14 +1634,15 @@ class _FieldLabel extends StatelessWidget {
     return Text(
       label,
       style: TextStyle(
-          fontSize: R.sp(3.8),
-          fontWeight: FontWeight.w600,
-          color: Colors.grey.shade700),
+        fontSize: R.sp(3.2),
+        fontWeight: FontWeight.w800,
+        color: const Color(0xFF333333),
+      ),
     );
   }
 }
 
-class _PartnerField extends StatelessWidget {
+class _PartnerField extends StatefulWidget {
   final TextEditingController controller;
   final String label;
   final String hint;
@@ -1354,53 +1670,109 @@ class _PartnerField extends StatelessWidget {
   });
 
   @override
+  State<_PartnerField> createState() => _PartnerFieldState();
+}
+
+class _PartnerFieldState extends State<_PartnerField> {
+  final FocusNode _focusNode = FocusNode();
+  bool _isFocused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode.addListener(() {
+      setState(() {
+        _isFocused = _focusNode.hasFocus;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     R.init(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _FieldLabel(label),
+        _FieldLabel(widget.label),
         SizedBox(height: R.hp(0.8)),
-        TextFormField(
-          controller: controller,
-          keyboardType: keyboardType,
-          maxLength: maxLength,
-          maxLines: maxLines,
-          validator: validator,
-          inputFormatters: inputFormatters,
-          textCapitalization: textCapitalization,
-          style: TextStyle(fontSize: R.sp(4.0)),
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle:
-                TextStyle(fontSize: R.sp(4.0), color: Colors.grey.shade400),
-            counterText: '',
-            prefixIcon: Icon(icon, color: _grey, size: R.wp(5.5)),
-            prefixText: prefixText,
-            prefixStyle: TextStyle(fontSize: R.sp(4.0), color: _grey),
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: R.wp(4.0),
-              vertical: maxLines > 1 ? R.hp(2.0) : 0,
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(17.0),
+            boxShadow: _isFocused
+                ? [
+                    BoxShadow(
+                      color: const Color(0xFFEF3F2F).withOpacity(0.10),
+                      blurRadius: 4,
+                      spreadRadius: 2,
+                    )
+                  ]
+                : [],
+          ),
+          child: TextFormField(
+            controller: widget.controller,
+            focusNode: _focusNode,
+            keyboardType: widget.keyboardType,
+            maxLength: widget.maxLength,
+            maxLines: widget.maxLines,
+            validator: widget.validator,
+            inputFormatters: widget.inputFormatters,
+            textCapitalization: widget.textCapitalization,
+            style: TextStyle(
+              fontSize: R.sp(3.8),
+              color: const Color(0xFF151515),
+              fontWeight: FontWeight.w600,
             ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(R.wp(3.0)),
-              borderSide: const BorderSide(color: _border),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(R.wp(3.0)),
-              borderSide: const BorderSide(color: _border),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(R.wp(3.0)),
-              borderSide: const BorderSide(color: _zomato, width: 2),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(R.wp(3.0)),
-              borderSide: const BorderSide(color: Colors.red, width: 1.5),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(R.wp(3.0)),
-              borderSide: const BorderSide(color: Colors.red, width: 2),
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: _isFocused ? Colors.white : const Color(0xFFFAFAFA),
+              hintText: widget.hint,
+              hintStyle: TextStyle(
+                fontSize: R.sp(3.8),
+                color: const Color(0xFF777777).withOpacity(0.5),
+              ),
+              counterText: '',
+              prefixIcon: Icon(
+                widget.icon,
+                color: const Color(0xFFEF3F2F),
+                size: R.wp(5.0),
+              ),
+              prefixText: widget.prefixText,
+              prefixStyle: TextStyle(
+                fontSize: R.sp(3.8),
+                color: const Color(0xFF151515),
+                fontWeight: FontWeight.w600,
+              ),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: R.wp(4.0),
+                vertical: widget.maxLines > 1 ? R.hp(2.0) : R.hp(1.8),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(17.0),
+                borderSide: const BorderSide(color: Color(0xFFE7E7E7)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(17.0),
+                borderSide: const BorderSide(color: Color(0xFFE7E7E7)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(17.0),
+                borderSide: const BorderSide(color: Color(0xFFEF3F2F), width: 2),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(17.0),
+                borderSide: const BorderSide(color: Colors.red, width: 1.5),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(17.0),
+                borderSide: const BorderSide(color: Colors.red, width: 2),
+              ),
             ),
           ),
         ),
@@ -1420,26 +1792,48 @@ class _PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     R.init(context);
-    return SizedBox(
+    return Container(
       width: double.infinity,
-      height: R.hp(7.5),
+      height: 54.0,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18.0),
+        gradient: const LinearGradient(
+          colors: [Color(0xFFEF3F2F), Color(0xFFC91F1F)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFEF3F2F).withOpacity(0.28),
+            blurRadius: 28.0,
+            offset: const Offset(0, 12.0),
+          ),
+        ],
+      ),
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: _zomato,
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(R.wp(3.0))),
-          elevation: 0,
+            borderRadius: BorderRadius.circular(18.0),
+          ),
+          padding: EdgeInsets.zero,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(label,
-                style: TextStyle(
-                    fontSize: R.sp(4.2), fontWeight: FontWeight.bold)),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: R.sp(4.0),
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+              ),
+            ),
             SizedBox(width: R.wp(2.0)),
-            Icon(icon, size: R.wp(5.0)),
+            Icon(icon, size: R.wp(5.0), color: Colors.white),
           ],
         ),
       ),
@@ -1459,25 +1853,33 @@ class _SecondaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     R.init(context);
     return SizedBox(
-      height: R.hp(7.5),
+      height: 50.0,
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: _border),
+          backgroundColor: Colors.white,
+          side: const BorderSide(color: Color(0xFFE5E5E5), width: 1.0),
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(R.wp(3.0))),
-          foregroundColor: Colors.black87,
+            borderRadius: BorderRadius.circular(16.0),
+          ),
+          foregroundColor: const Color(0xFF151515),
+          padding: EdgeInsets.symmetric(horizontal: R.wp(4.0)),
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: R.wp(5.0)),
-              SizedBox(width: R.wp(2.0)),
-              Text(label,
-                  style: TextStyle(
-                      fontSize: R.sp(4.0), fontWeight: FontWeight.w600)),
+              Icon(icon, size: R.wp(4.5), color: const Color(0xFF151515)),
+              SizedBox(width: R.wp(1.5)),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: R.sp(3.8),
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF151515),
+                ),
+              ),
             ],
           ),
         ),

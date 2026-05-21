@@ -293,6 +293,10 @@ class DeliveryProvider extends ChangeNotifier {
           'profilePhotoUrl': profileUrl ?? '',
         },
       });
+      
+      // Wait 10 seconds before moving to the next screen
+      await Future.delayed(const Duration(seconds: 10));
+
       await refreshKYCStatus();
       notifyListeners();
     } catch (e) {

@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static const Color customerColor = Color(0xFFE8593C); // Default/Customer
-  static const Color restaurantColor = Color(0xFF00A651); // Restaurant
+  static const Color restaurantColor = Color(0xFFEF3F2F); // Restaurant Red
   static const Color deliveryColor = Color(0xFFFFC107); // Delivery Agent
   
   static const Color backgroundColor = Colors.white;
