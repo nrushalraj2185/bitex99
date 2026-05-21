@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'core/local_storage.dart';
 import 'core/navigation.dart';
 import 'models/models.dart';
 import 'providers/auth_provider.dart';
@@ -10,6 +9,7 @@ import 'providers/orders_provider.dart';
 import 'screens/agent/delivery_dashboard_page.dart';
 import 'screens/admin/admin_panel.dart';
 import 'screens/customer/cart_screen.dart';
+import 'screens/customer/category_page.dart';
 import 'screens/customer/customer_home.dart';
 import 'screens/customer/order_tracking.dart';
 import 'screens/customer/restaurant_detail.dart';
@@ -20,6 +20,7 @@ import 'screens/restaurant/restaurant_main.dart';
 import 'screens/restaurant/restaurant_partner_page.dart';
 import 'screens/restaurant/restaurant_waiting_screen.dart';
 import 'services/restaurant_service.dart';
+import 'widgets/floating_nav_bar.dart';
 import 'widgets/global_cart_bar.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -36,6 +37,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (path == '/splash') return null;
       if (path.startsWith('/home') ||
           path.startsWith('/delivery') ||
+          path.startsWith('/category') ||
+          path.startsWith('/restaurant') ||
           path == '/checkout' ||
           path.startsWith('/order') ||
           path.startsWith('/addresses')) {
@@ -80,17 +83,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/restaurant/:id',
         builder: (_, state) {
-          final restaurant = state.extra;
-          if (restaurant is! RestaurantModel) return const CustomerHome();
-          return RestaurantDetail(restaurant: restaurant);
+          final id = state.pathParameters['id'] ?? '';
+          final restaurant = state.extra is RestaurantModel ? state.extra as RestaurantModel : null;
+          return RestaurantDetail(restaurantId: id, restaurant: restaurant);
         },
       ),
       GoRoute(
         path: '/restaurant/:id/menu',
         builder: (_, state) {
-          final restaurant = state.extra;
-          if (restaurant is! RestaurantModel) return const CustomerHome();
-          return RestaurantDetail(restaurant: restaurant);
+          final id = state.pathParameters['id'] ?? '';
+          final restaurant = state.extra is RestaurantModel ? state.extra as RestaurantModel : null;
+          return RestaurantDetail(restaurantId: id, restaurant: restaurant);
+        },
+      ),
+      GoRoute(
+        path: '/category/:name',
+        builder: (_, state) {
+          final name = state.pathParameters['name'] ?? '';
+          return CategoryPage(category: name);
         },
       ),
       GoRoute(path: '/checkout', builder: (_, __) => const _CustomerShell(index: 1)),
@@ -183,32 +193,21 @@ class _CustomerShellState extends State<_CustomerShell> {
       body: Stack(
         children: [
           IndexedStack(index: _index, children: _screens),
+          // Global cart bar floats above the nav pill
           if (!hideCart)
             const Positioned(
-              bottom: 80,
+              bottom: 96,
               left: 16,
               right: 16,
               child: GlobalCartBar(),
             ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _index,
-        type: BottomNavigationBarType.fixed,
-        onTap: (index) {
-          final paths = [
-            '/home/restaurants',
-            '/home/cart',
-            '/home/orders',
-            '/home/profile',
-          ];
-          context.go(paths[index]);
-        },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Cart'),
-          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Orders'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          // Floating pill bottom nav
+          Positioned(
+            bottom: 16,
+            left: 16,
+            right: 16,
+            child: FloatingNavBar(currentIndex: _index),
+          ),
         ],
       ),
     );
@@ -303,24 +302,428 @@ class _OrdersTab extends ConsumerWidget {
 class _ProfileTab extends ConsumerWidget {
   const _ProfileTab();
 
+  String _getInitials(String? name) {
+    if (name == null || name.isEmpty) return 'B';
+    return name[0].toUpperCase();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).valueOrNull;
+    final initials = _getInitials(user?.name);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
-      body: ListView(
-        children: [
-          ListTile(title: Text(user?.name ?? 'Guest'), subtitle: Text(user?.phone ?? '')),
-          ListTile(title: const Text('Town'), subtitle: Text(user?.town ?? 'KR Nagar')),
-          ListTile(
-            leading: const Icon(Icons.logout),
-            title: const Text('Logout'),
-            onTap: () async {
-              await ref.read(authProvider.notifier).logout();
-              if (context.mounted) context.go('/login');
-            },
+      backgroundColor: const Color(0xFFF8F8F8),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Top profile hero section
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.only(top: 60, left: 24, right: 24, bottom: 90),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFF090909), Color(0xFF1C1C1C), Color(0xFF3A0B0B)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(34),
+                      bottomRight: Radius.circular(34),
+                    ),
+                  ),
+                  child: Stack(
+                    children: [
+                      // Blobs
+                      Positioned(
+                        right: -30,
+                        top: -30,
+                        child: Container(
+                          width: 140,
+                          height: 140,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0xFFEF3F2F).withOpacity(0.35),
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: -40,
+                        bottom: -40,
+                        child: Container(
+                          width: 110,
+                          height: 110,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withOpacity(0.06),
+                          ),
+                        ),
+                      ),
+                      // Hero Content
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Profile',
+                            style: TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              letterSpacing: -0.5,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Manage your BiteX99.in account',
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.white.withOpacity(0.72),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                // Overlapping User card
+                Positioned(
+                  bottom: -40,
+                  left: 20,
+                  right: 20,
+                  child: Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(26),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.08),
+                          blurRadius: 38,
+                          offset: const Offset(0, 16),
+                        ),
+                      ],
+                      border: Border.all(color: Colors.black.withOpacity(0.02)),
+                    ),
+                    child: Row(
+                      children: [
+                        // Avatar
+                        Container(
+                          width: 62,
+                          height: 62,
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFFEF3F2F), Color(0xFFB91515)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(22),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFEF3F2F).withOpacity(0.28),
+                                blurRadius: 24,
+                                offset: const Offset(0, 10),
+                              ),
+                            ],
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            initials,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 26,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        // User Info
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                user?.name ?? 'BiteX99 User',
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF151515),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                user?.phone ?? '',
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF777777),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEF3F2F).withOpacity(0.08),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  user?.town ?? 'Town',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFFEF3F2F),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        // Edit icon decoration
+                        const Icon(Icons.chevron_right, color: Color(0xFF888888)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 58), // spacer for the overlapping card
+
+            // Quick actions
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _buildQuickCard(
+                      icon: Icons.shopping_bag,
+                      title: 'Orders',
+                      subtitle: 'Track food',
+                      onTap: () => context.go('/home/orders'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _buildQuickCard(
+                      icon: Icons.favorite,
+                      title: 'Saved',
+                      subtitle: 'Favorites',
+                      onTap: () => context.go('/addresses'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _buildQuickCard(
+                      icon: Icons.local_offer,
+                      title: 'Offers',
+                      subtitle: 'Deals',
+                      onTap: () => context.go('/home/restaurants'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+
+            // Settings list card
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(26),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.06),
+                      blurRadius: 32,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    _buildSettingsRow(
+                      icon: Icons.person,
+                      title: 'Personal Information',
+                      subtitle: 'Name and phone number',
+                      onTap: () {},
+                    ),
+                    const Divider(height: 1, color: Color(0xFFF0F0F0)),
+                    _buildSettingsRow(
+                      icon: Icons.location_on,
+                      title: 'Delivery Addresses',
+                      subtitle: 'Manage saved locations',
+                      onTap: () => context.go('/addresses'),
+                    ),
+                    const Divider(height: 1, color: Color(0xFFF0F0F0)),
+                    _buildSettingsRow(
+                      icon: Icons.payment,
+                      title: 'Payment Methods',
+                      subtitle: 'UPI, cards and wallets',
+                      onTap: () {},
+                    ),
+                    const Divider(height: 1, color: Color(0xFFF0F0F0)),
+                    _buildSettingsRow(
+                      icon: Icons.notifications,
+                      title: 'Notifications',
+                      subtitle: 'Offers and order updates',
+                      onTap: () {},
+                    ),
+                    const Divider(height: 1, color: Color(0xFFF0F0F0)),
+                    _buildSettingsRow(
+                      icon: Icons.help_outline,
+                      title: 'Help & Support',
+                      subtitle: 'FAQs and customer care',
+                      onTap: () {},
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            // Logout button
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Material(
+                color: const Color(0xFFEF3F2F).withOpacity(0.08),
+                borderRadius: BorderRadius.circular(18),
+                child: InkWell(
+                  onTap: () async {
+                    await ref.read(authProvider.notifier).logout();
+                    if (context.mounted) context.go('/login');
+                  },
+                  borderRadius: BorderRadius.circular(18),
+                  child: Container(
+                    height: 54,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: const Color(0xFFEF3F2F).withOpacity(0.22)),
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: const [
+                        Icon(Icons.logout, color: Color(0xFFEF3F2F)),
+                        SizedBox(width: 10),
+                        Text(
+                          'Logout',
+                          style: TextStyle(
+                            color: Color(0xFFEF3F2F),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 120), // padding to clear bottom nav
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildQuickCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(22),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+          height: 96,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: Colors.black.withOpacity(0.02)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.04),
+                blurRadius: 26,
+                offset: const Offset(0, 10),
+              ),
+            ],
           ),
-        ],
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: const Color(0xFFEF3F2F), size: 24),
+              const SizedBox(height: 6),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF151515),
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: Color(0xFF888888),
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSettingsRow({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        child: Row(
+          children: [
+            Icon(icon, color: const Color(0xFFEF3F2F), size: 22),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF151515),
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF888888),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Color(0xFF888888), size: 20),
+          ],
+        ),
       ),
     );
   }

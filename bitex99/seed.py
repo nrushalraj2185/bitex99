@@ -222,8 +222,25 @@ COUPONS = [
 async def seed() -> None:
     async with SessionLocal() as db:
         # Clear existing data in correct FK order
-        for table in ["reviews", "order_items", "orders", "cart_items",
-                      "menu_items", "menu_categories", "coupons", "restaurants"]:
+        tables = [
+            "restaurant_documents",
+            "restaurant_payouts",
+            "restaurant_partners",
+            "restaurant_offers",
+            "restaurant_timings",
+            "delivery_assignments",
+            "partner_earnings",
+            "order_responses",
+            "reviews",
+            "order_items",
+            "orders",
+            "cart_items",
+            "menu_items",
+            "menu_categories",
+            "coupons",
+            "restaurants"
+        ]
+        for table in tables:
             await db.execute(text(f"DELETE FROM {table}"))
 
         restaurant_ids = {}

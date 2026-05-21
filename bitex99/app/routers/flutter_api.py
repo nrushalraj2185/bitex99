@@ -258,6 +258,21 @@ def _optional_uuid(value: str | uuid.UUID) -> uuid.UUID | None:
         return None
 
 
+async def _resolve_user(db: AsyncSession, identifier: str | uuid.UUID) -> User:
+    value = str(identifier).strip()
+    maybe_uuid = _optional_uuid(identifier)
+    user = None
+    if maybe_uuid:
+        user = await db.scalar(select(User).where(User.id == maybe_uuid))
+    else:
+        phones = {value, strip_plus91(value), add_plus91(value)}
+        phones.discard("")
+        user = await db.scalar(select(User).where(User.phone.in_(phones)))
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return user
+
+
 async def _resolve_restaurant(db: AsyncSession, identifier: str | uuid.UUID) -> Restaurant:
     """Accept new UUID ids and legacy Flutter ids (owner user id or phone)."""
     value = str(identifier).strip()
@@ -280,7 +295,17 @@ async def _resolve_restaurant(db: AsyncSession, identifier: str | uuid.UUID) -> 
     else:
         phones = {value, strip_plus91(value), add_plus91(value)}
         phones.discard("")
+        # 1. Try to find restaurant directly by its phone
         restaurant = await db.scalar(select(Restaurant).where(Restaurant.phone.in_(phones)))
+        if not restaurant:
+            # 2. Try to find the user by their phone first
+            user = await db.scalar(select(User).where(User.phone.in_(phones)))
+            if user:
+                # 3. Find the partner record by user_id
+                partner = await db.scalar(select(RestaurantPartner).where(RestaurantPartner.user_id == user.id))
+                if partner:
+                    # 4. Find the restaurant by restaurant_id
+                    restaurant = await db.scalar(select(Restaurant).where(Restaurant.id == partner.restaurant_id))
 
     if not restaurant:
         raise HTTPException(status_code=404, detail="Restaurant not found")
@@ -1246,7 +1271,7 @@ async def submit_agent_kyc(
 
 @router.get("/agents/{agent_id}/kyc-status")
 async def agent_kyc_status(agent_id: str, current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)) -> dict:
-    user = await db.scalar(select(User).where(User.id == _as_uuid(agent_id)))
+    user = await _resolve_user(db, agent_id)
     if not user:
         raise HTTPException(status_code=404, detail="Agent not found")
     partner = await db.scalar(select(DeliveryPartner).where(DeliveryPartner.user_id == user.id))
@@ -1265,7 +1290,7 @@ async def update_agent_kyc_status(
     db: AsyncSession = Depends(get_db),
 ) -> dict:
     _require_role(current_user, "ADMIN")
-    user = await db.scalar(select(User).where(User.id == _as_uuid(agent_id)))
+    user = await _resolve_user(db, agent_id)
     if not user:
         raise HTTPException(status_code=404, detail="Agent not found")
     user.partner_status = "KYC_APPROVED" if body.status == "approved" else "KYC_REJECTED"
@@ -1434,7 +1459,7 @@ async def flutter_duty_status(
 
 @router.get("/agents/{agent_id}")
 async def get_agent_profile(agent_id: str, current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)) -> dict:
-    user = await db.scalar(select(User).where(User.id == _as_uuid(agent_id)))
+    user = await _resolve_user(db, agent_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
     partner = await db.scalar(select(DeliveryPartner).where(DeliveryPartner.user_id == user.id))
@@ -1462,7 +1487,7 @@ async def get_agent_profile(agent_id: str, current_user: User = Depends(get_curr
 
 @router.get("/agents/{agent_id}/earnings")
 async def agent_earnings(agent_id: str, period: str = "today", current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)) -> dict:
-    user = await db.scalar(select(User).where(User.id == _as_uuid(agent_id)))
+    user = await _resolve_user(db, agent_id)
     partner = await db.scalar(select(DeliveryPartner).where(DeliveryPartner.user_id == user.id)) if user else None
     if not partner:
         raise HTTPException(status_code=404, detail="Partner not found")

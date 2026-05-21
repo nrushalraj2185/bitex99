@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -806,11 +806,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with TickerProviderSt
         // OTP section â€” animated slide-down
         AnimatedContainer(
           duration: const Duration(milliseconds: 350),
-          height: _otpSent ? R.hp(28.0) : 0,
+          height: _otpSent ? R.hp(36.0) : 0,
           curve: Curves.easeOut,
           clipBehavior: Clip.hardEdge,
           decoration: const BoxDecoration(),
-          child: _otpSent ? _buildOtpSection() : const SizedBox.shrink(),
+          child: _otpSent ? SingleChildScrollView(child: _buildOtpSection()) : const SizedBox.shrink(),
         ),
         SizedBox(height: R.hp(1.5)),
         Text(

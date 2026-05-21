@@ -24,18 +24,33 @@ class RestaurantPartnerService:
         user_id: uuid.UUID,
         data: RestaurantSetupRequest,
     ) -> dict:
-        # 1. Check user has no existing restaurant_partners record
         existing = await self._db.scalar(
             select(RestaurantPartner).where(RestaurantPartner.user_id == user_id)
         )
         if existing:
-            raise HTTPException(
-                status_code=409,
-                detail={
-                    "error_code": "RESTAURANT_ALREADY_EXISTS",
-                    "message": "You already have a restaurant registered"
-                }
+            restaurant = await self._db.scalar(select(Restaurant).where(Restaurant.id == existing.restaurant_id))
+            user = await self._db.scalar(select(User).where(User.id == user_id))
+            new_access = create_access_token(
+                user_id=user_id,
+                phone=user.phone,
+                role=user.role,
+                restaurant_partner_id=existing.id,
+                restaurant_id=existing.restaurant_id
             )
+            return {
+                "restaurant_id": existing.restaurant_id,
+                "partner_id": existing.id,
+                "slug": restaurant.slug if restaurant else "",
+                "new_access_token": new_access,
+                "next_step": "Upload required documents",
+                "required_documents": [
+                    "FSSAI_LICENSE", "PAN_CARD",
+                    "BANK_CANCELLED_CHEQUE",
+                    "OWNER_AADHAAR_FRONT",
+                    "OWNER_AADHAAR_BACK",
+                    "RESTAURANT_PHOTO_FRONT"
+                ]
+            }
 
         # 2. Generate unique slug
         base_slug = data.restaurant_name.lower().replace(' ', '-').replace("'", '')

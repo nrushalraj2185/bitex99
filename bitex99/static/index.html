@@ -79,6 +79,86 @@
     .bottom-tabs { position: fixed; left: 0; right: 0; bottom: 0; height: 66px; z-index: 20; display: flex; justify-content: center; gap: 6px; padding: 8px; background: rgba(17,17,17,.98); border-top: 1px solid var(--border); }
     .tab-btn { min-width: 78px; border: 0; color: var(--text-secondary); background: transparent; border-radius: 10px; display: grid; gap: 3px; place-items: center; }
     .tab-btn.active { background: var(--bg-card); color: #fff; }
+
+    /* New Floating Oval Bottom Navigation layout and classes */
+    .app-screen {
+      position: relative;
+      min-height: 100vh;
+      background: #f8f8f8;
+      overflow-x: hidden;
+    }
+    .main-content {
+      min-height: 100vh;
+      padding-bottom: 110px;
+    }
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 360px;
+      height: 68px;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 9999;
+    }
+    .bottom-nav-item {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #999999;
+      text-decoration: none;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .bottom-nav-item.active {
+      color: #ef3f2f;
+      font-weight: 700;
+    }
+    .bottom-nav-item span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile screen container preview support */
+    .mobile-screen {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      overflow: hidden;
+      background: #f8f8f8;
+      margin: 0 auto;
+    }
+    .mobile-scroll-content {
+      height: 100%;
+      overflow-y: auto;
+      padding-bottom: 110px;
+    }
+    .mobile-screen .bottom-nav {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      height: 68px;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+      z-index: 9999;
+    }
     .search-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 12px; }
     .chips { position: sticky; top: 56px; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; background: var(--bg-dark); }
     .chip { white-space: nowrap; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary); border-radius: 999px; padding: 8px 12px; }
@@ -129,6 +209,309 @@
       .role-grid { gap: 8px; }
       .role-card { font-size: 12px; }
       .search-row { grid-template-columns: 1fr; }
+    }
+
+    /* Gen-Z curved dark gradient header */
+    .genz-header {
+      position: relative;
+      padding: 18px 18px 24px;
+      background: linear-gradient(135deg, #090909 0%, #171717 55%, #2a0909 100%);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+    }
+
+    .genz-header::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -34px;
+      height: 70px;
+      background: #f8f8f8;
+      border-radius: 50% 50% 0 0;
+      opacity: 0.06;
+    }
+
+    .header-bg-blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(22px);
+      opacity: 0.55;
+    }
+
+    .blob-one {
+      width: 120px;
+      height: 120px;
+      background: rgba(239,63,47,0.35);
+      top: -45px;
+      right: 40px;
+    }
+
+    .blob-two {
+      width: 90px;
+      height: 90px;
+      background: rgba(255,255,255,0.08);
+      bottom: -30px;
+      left: 30px;
+    }
+
+    .header-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo-container {
+      display: inline-flex;
+    }
+
+    .location-pill {
+      margin-left: auto;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.08);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    /* Premium Gen-Z Profile screen styling */
+    .profile-screen {
+      min-height: 100vh;
+      background: #f8f8f8;
+      padding-bottom: 110px;
+    }
+
+    .profile-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 32px 22px 76px;
+      background: linear-gradient(135deg, #090909 0%, #1c1c1c 50%, #3a0b0b 100%);
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      color: #ffffff;
+    }
+
+    .profile-hero h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .profile-hero p {
+      position: relative;
+      z-index: 2;
+      margin-top: 8px;
+      color: rgba(255,255,255,0.72);
+      font-size: 14px;
+    }
+
+    .profile-blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: 0.6;
+    }
+
+    .profile-blob.blob-one {
+      width: 140px;
+      height: 140px;
+      background: rgba(239,63,47,0.42);
+      right: -40px;
+      top: -40px;
+    }
+
+    .profile-blob.blob-two {
+      width: 110px;
+      height: 110px;
+      background: rgba(255,255,255,0.10);
+      left: -30px;
+      bottom: 10px;
+    }
+
+    .profile-content {
+      padding: 0 18px 120px;
+      margin-top: -48px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .user-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.10);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .user-card .avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ef3f2f, #b91515);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(239,63,47,0.28);
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-info h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #151515;
+    }
+
+    .user-info p {
+      margin: 4px 0;
+      color: #777777;
+      font-size: 14px;
+    }
+
+    .user-info span {
+      display: inline-flex;
+      margin-top: 2px;
+      color: #ef3f2f;
+      background: rgba(239,63,47,0.08);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .edit-profile-btn {
+      border: none;
+      background: #111111;
+      color: #ffffff;
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-actions {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .quick-card {
+      border: none;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 14px 8px;
+      min-height: 92px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #151515;
+      cursor: pointer;
+    }
+
+    .quick-card strong {
+      font-size: 13px;
+    }
+
+    .quick-card span {
+      color: #888888;
+      font-size: 11px;
+    }
+
+    .settings-card {
+      margin-top: 18px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 8px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+    }
+
+    .settings-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 10px;
+      border-radius: 18px;
+      color: #151515;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .settings-row:hover {
+      background: #f8f8f8;
+    }
+
+    .settings-row div {
+      flex: 1;
+      text-align: left;
+    }
+
+    .settings-row strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .settings-row span {
+      display: block;
+      margin-top: 3px;
+      color: #888888;
+      font-size: 12px;
+    }
+
+    .logout-button {
+      margin-top: 18px;
+      width: 100%;
+      height: 54px;
+      border-radius: 18px;
+      border: 1px solid rgba(239,63,47,0.22);
+      background: rgba(239,63,47,0.08);
+      color: #ef3f2f;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -433,28 +816,62 @@
     }
 
     function customerShell(inner) {
+      const showHeader = state.activeTab !== 'profile';
       app.innerHTML = `
-        <section class="app-shell">
-          <nav class="topbar">
-            ${logo()}
-            <button class="city-pill" id="city-change">📍 ${state.city} ▾</button>
-            <div class="top-actions"><button class="city-pill" id="cart-shortcut">🛒 <span id="cart-badge">0</span></button><button class="avatar" id="profile-menu">${initials()}</button></div>
+        <div class="app-screen">
+          ${showHeader ? `
+          <header class="genz-header">
+            <div class="header-bg-blob blob-one"></div>
+            <div class="header-bg-blob blob-two"></div>
+            <div class="header-row">
+              <span class="header-logo-container">${logo()}</span>
+              <button class="location-pill" id="city-change">
+                <span style="color:#ef3f2f; display:inline-flex; align-items:center;">📍</span>
+                <span>${state.city}</span>
+              </button>
+              <button class="icon-button" id="header-search-btn">🔍</button>
+              <button class="icon-button" id="header-cart-btn" style="position:relative;">
+                🛒<span id="header-cart-badge" class="badge red" style="position:absolute; top:-5px; right:-5px; font-size:10px; padding:2px 5px; min-width:16px; height:16px; display:flex; align-items:center; justify-content:center; border:none; z-index:5;">0</span>
+              </button>
+              <button class="avatar" id="header-profile-btn" style="width:34px; height:34px; border:none; cursor:pointer; font-weight:800; display:grid; place-items:center; border-radius:999px; background:var(--primary); color:#fff;">${initials()}</button>
+            </div>
+          </header>
+          ` : ''}
+          <main class="main-content">${inner}</main>
+          <nav class="bottom-nav">
+            ${customerTab('home','🏠','Home', state.activeTab)}
+            ${customerTab('cart','🛒','Cart', state.activeTab)}
+            ${customerTab('orders','📦','Orders', state.activeTab)}
+            ${customerTab('profile','👤','Profile', state.activeTab)}
           </nav>
-          <div class="content">${inner}</div>
-          <nav class="bottom-tabs">
-            ${tab('home','🏠','Home', state.activeTab)}
-            ${tab('cart','🛒','Cart', state.activeTab)}
-            ${tab('orders','📦','Orders', state.activeTab)}
-            ${tab('profile','👤','Profile', state.activeTab)}
-          </nav>
-        </section>`;
-      document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => { state.activeTab = b.dataset.tab; showCustomerDashboard(); });
-      document.getElementById('cart-shortcut').onclick = () => { state.activeTab = 'cart'; showCustomerDashboard(); };
-      document.getElementById('city-change').onclick = () => {
-        const city = prompt('City', state.city);
-        if (city) { state.city = city; state.selectedRestaurant = null; state.activeTab = 'home'; loadRestaurants(); }
-      };
+        </div>`;
+      document.querySelectorAll('.bottom-nav-item').forEach(b => b.onclick = () => { state.activeTab = b.dataset.tab; showCustomerDashboard(); });
+      
+      if (showHeader) {
+        document.getElementById('header-cart-btn').onclick = () => { state.activeTab = 'cart'; showCustomerDashboard(); };
+        document.getElementById('header-profile-btn').onclick = () => { state.activeTab = 'profile'; showCustomerDashboard(); };
+        document.getElementById('city-change').onclick = () => {
+          const city = prompt('City', state.city);
+          if (city) { state.city = city; state.selectedRestaurant = null; state.activeTab = 'home'; loadRestaurants(); }
+        };
+        document.getElementById('header-search-btn').onclick = () => {
+          if (state.activeTab !== 'home') {
+            state.activeTab = 'home';
+            showCustomerDashboard();
+          }
+          setTimeout(() => {
+            const searchInput = document.getElementById('search');
+            if (searchInput) {
+              searchInput.focus();
+              searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 100);
+        };
+      }
       refreshCartBadge();
+    }
+    function customerTab(key, icon, label, active) {
+      return `<button class="bottom-nav-item ${active === key ? 'active' : ''}" data-tab="${key}"><span>${icon}</span><span>${label}</span></button>`;
     }
     function tab(key, icon, label, active) {
       return `<button class="tab-btn ${active === key ? 'active' : ''}" data-tab="${key}"><span>${icon}</span><span>${label}</span></button>`;
@@ -610,8 +1027,11 @@
       refreshCartBadge();
     }
     function refreshCartBadge() {
+      const count = state.cart?.data?.item_count || 0;
       const badge = document.getElementById('cart-badge');
-      if (badge) badge.textContent = state.cart?.data?.item_count || 0;
+      if (badge) badge.textContent = count;
+      const headerBadge = document.getElementById('header-cart-badge');
+      if (headerBadge) headerBadge.textContent = count;
     }
     async function renderCart() {
       customerShell(`<div id="cart-content">${skeletons(2)}</div>`);
@@ -716,19 +1136,119 @@
 
     async function renderProfile() {
       const u = user();
-      customerShell(`<section class="card card-pad"><div class="avatar" style="width:80px;height:80px;font-size:32px">${initials()}</div><h2>${u.name || 'BiteX99 User'}</h2><p class="secondary-text">${u.phone || ''}</p><input id="profile-name" class="input" placeholder="Name" value="${u.name || ''}"><input id="profile-email" class="input" style="margin-top:10px" placeholder="Email" value="${u.email || ''}"><button class="btn full" id="save-profile">Save Profile</button></section><section class="card card-pad" style="margin-top:14px"><h3>Saved Addresses</h3><div id="profile-addresses">${skeletons(1)}</div><button class="btn secondary full" id="profile-add-address">+ Add Address</button></section><button class="btn secondary full" id="logout" style="margin-top:14px">Logout</button>`);
-      document.getElementById('save-profile').onclick = async () => {
-        const updated = await jsonOrError(await apiFetch('/users/me', { method: 'PATCH', body: JSON.stringify({ name: document.getElementById('profile-name').value, email: document.getElementById('profile-email').value }) }));
-        store(USER_KEY, JSON.stringify(updated));
-        showToast('Profile saved');
-      };
-      document.getElementById('profile-add-address').onclick = openAddressSheet;
-      document.getElementById('logout').onclick = logout;
-      try {
-        state.addresses = await jsonOrError(await apiFetch('/addresses'));
-        document.getElementById('profile-addresses').innerHTML = state.addresses.map(a => `<div class="row"><span><strong>${a.label}</strong><br><span class="secondary-text">${a.full_address}</span></span><button class="btn ghost" onclick="deleteAddress('${a.id}')">Delete</button></div>`).join('') || '<p class="secondary-text">No addresses saved</p>';
-      } catch {}
-    }
+      customerShell(`
+        <div class="profile-screen">
+          <section class="profile-hero">
+            <div class="profile-blob blob-one"></div>
+            <div class="profile-blob blob-two"></div>
+            <h1>Profile</h1>
+            <p>Manage your BiteX99.in account</p>
+          </section>
+
+          <section class="profile-content">
+            <div class="user-card">
+              <div class="avatar">${initials()}</div>
+              <div class="user-info">
+                <h2>${u.name || 'BiteX99 User'}</h2>
+                <p>${u.phone || ''}</p>
+                <span>${state.city}</span>
+              </div>
+              <button class="edit-profile-btn" id="edit-profile-trigger">Edit</button>
+            </div>
+
+            <!-- Edit Profile Form (Collapsed/Hidden by default) -->
+            <div class="settings-card hidden" id="profile-edit-section" style="margin-top: 18px; padding: 18px;">
+              <h3 style="margin-top: 0; color: #151515; font-weight:800;">Edit Profile</h3>
+              <input id="profile-name" class="input" placeholder="Name" value="${u.name || ''}" style="color: #111; background: #f0f0f0; border: 1px solid #ccc; margin-bottom: 10px;">
+              <input id="profile-email" class="input" placeholder="Email" value="${u.email || ''}" style="color: #111; background: #f0f0f0; border: 1px solid #ccc; margin-bottom: 15px;">
+              <div style="display: flex; gap: 10px;">
+                <button class="btn" id="save-profile" style="flex: 1;">Save</button>
+                <button class="btn secondary" id="cancel-profile-edit" style="color: #ef3f2f; border-color: #ef3f2f; flex: 1; background:transparent;">Cancel</button>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="quick-card" id="quick-orders-btn">
+                <span style="font-size: 24px;">📦</span>
+                <strong>Orders</strong>
+                <span>Track food</span>
+              </button>
+              <button class="quick-card" id="quick-saved-btn">
+                <span style="font-size: 24px; color: #ef3f2f;">❤️</span>
+                <strong>Saved</strong>
+                <span>Favorites</span>
+              </button>
+              <button class="quick-card" id="quick-offers-btn">
+                <span style="font-size: 24px; color: #ef3f2f;">🏷️</span>
+                <strong>Offers</strong>
+                <span>Deals</span>
+              </button>
+            </div>
+
+            <div class="settings-card">
+              <button class="settings-row" id="settings-personal-btn">
+                <span style="font-size: 20px;">👤</span>
+                <div>
+                  <strong>Personal Information</strong>
+                  <span>Name and phone number</span>
+                </div>
+                <span style="font-size: 18px; color: #888;">&gt;</span>
+              </button>
+
+              <button class="settings-row" id="settings-addresses-btn">
+                <span style="font-size: 20px;">📍</span>
+                <div>
+                  <strong>Delivery Addresses</strong>
+                  <span>Manage saved locations</span>
+                </div>
+                <span style="font-size: 18px; color: #888;">&gt;</span>
+              </button>
+
+              <button class="settings-row" id="settings-payments-btn">
+                <span style="font-size: 20px;">💳</span>
+                <div>
+                  <strong>Payment Methods</strong>
+                  <span>UPI, cards and wallets</span>
+                </div>
+                <span style="font-size: 18px; color: #888;">&gt;</span>
+              </button>
+
+              <button class="settings-row" id="settings-notifications-btn">
+                <span style="font-size: 20px;">🔔</span>
+                <div>
+                  <strong>Notifications</strong>
+                  <span>Offers and order updates</span>
+                </div>
+                <span style="font-size: 18px; color: #888;">&gt;</span>
+              </button>
+
+              <button class="settings-row" id="settings-help-btn">
+                <span style="font-size: 20px;">ℹ️</span>
+                <div>
+                  <strong>Help & Support</strong>
+                  <span>FAQs and customer care</span>
+                </div>
+                <span style="font-size: 18px; color: #888;">&gt;</span>
+              </button>
+            </div>
+
+            <!-- Saved Addresses Section (Collapsed/Hidden by default) -->
+            <div class="settings-card hidden" id="profile-addresses-section" style="margin-top: 18px; padding: 18px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="margin: 0; color: #151515; font-weight:800;">Saved Addresses</h3>
+                <button class="btn secondary" id="profile-add-address-btn" style="padding: 6px 12px; font-size: 12px; border-color:#ef3f2f; color:#ef3f2f; background:transparent;">+ Add New</button>
+              </div>
+              <div id="profile-addresses-list" style="color: #333;">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+
+            <button class="logout-button" id="logout-btn">
+              <span style="font-size: 18px;">🚪</span>
+              Logout
+            </button>
+          </section>
+        </div>
     async function deleteAddress(id) {
       await apiFetch(`/addresses/${id}`, { method: 'DELETE' });
       renderProfile();

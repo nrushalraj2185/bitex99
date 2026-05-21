@@ -221,7 +221,16 @@ class DeliveryProvider extends ChangeNotifier {
       agentPhone = profile['phone'] ?? '';
       agentEmail = profile['email'] ?? '';
       agentCity = profile['city'] ?? '';
-      vehicleType = profile['vehicleType'] ?? 'Bike';
+      final String rawVType = (profile['vehicleType'] as String? ?? '').trim().toLowerCase();
+      if (rawVType == 'bike' || rawVType == 'motorcycle') {
+        vehicleType = 'Bike';
+      } else if (rawVType == 'scooter') {
+        vehicleType = 'Scooter';
+      } else if (rawVType == 'cycle' || rawVType == 'bicycle') {
+        vehicleType = 'Cycle';
+      } else {
+        vehicleType = 'Bike';
+      }
       vehicleNumberController.text = profile['vehicleNumber'] ?? '';
       agentFeId = profile['feId'] ?? '';
       agentWalletBalance = (profile['walletBalance'] ?? 0).toDouble();
