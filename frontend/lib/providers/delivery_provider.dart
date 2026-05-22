@@ -294,9 +294,6 @@ class DeliveryProvider extends ChangeNotifier {
         },
       });
       
-      // Wait 10 seconds before moving to the next screen
-      await Future.delayed(const Duration(seconds: 10));
-
       await refreshKYCStatus();
       notifyListeners();
     } catch (e) {

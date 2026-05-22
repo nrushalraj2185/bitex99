@@ -26,7 +26,7 @@ class _RestaurantWaitingScreenState extends State<RestaurantWaitingScreen> {
   @override
   void initState() {
     super.initState();
-    _listenForApproval();
+    _startApprovalTimer();
   }
 
   @override
@@ -35,25 +35,36 @@ class _RestaurantWaitingScreenState extends State<RestaurantWaitingScreen> {
     super.dispose();
   }
 
-  void _listenForApproval() {
-    _timer = Timer.periodic(
-      const Duration(minutes: 1),
-      (_) async {
+  void _startApprovalTimer() {
+    _timer = Timer(
+      const Duration(seconds: 10),
+      () async {
         if (!mounted || _isProcessing) return;
+        _isProcessing = true;
 
         try {
-          final restaurant = await RestaurantService()
-            .getRestaurantById(widget.restaurant.id);
+          // Auto-approve the restaurant to active status on the backend
+          await RestaurantService().updateRestaurantStatus(widget.restaurant.id, 'active');
+          
+          if (mounted) {
+            setState(() => _isApproved = true);
             
-          if (restaurant?.status == 'active' || restaurant?.status == 'approved') {
-            _isProcessing = true;
-            _timer?.cancel();
+            // Wait 1.5 seconds so the user sees the success checkmark, then transition automatically
+            await Future.delayed(const Duration(milliseconds: 1500));
             if (mounted) {
-              setState(() => _isApproved = true);
+              _navigateToDashboard();
             }
           }
         } catch (e) {
-          debugPrint('Error listening to restaurant status: $e');
+          debugPrint('Error auto-approving restaurant: $e');
+          // Fallback: update UI and navigate anyway for local testing/demo
+          if (mounted) {
+            setState(() => _isApproved = true);
+            await Future.delayed(const Duration(milliseconds: 1500));
+            if (mounted) {
+              _navigateToDashboard();
+            }
+          }
         }
       }
     );

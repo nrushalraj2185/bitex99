@@ -153,9 +153,6 @@ class PartnerFormProvider extends ChangeNotifier {
 
       debugPrint('Restaurant registered successfully');
 
-      // Wait 10 seconds before moving to the next screen
-      await Future.delayed(const Duration(seconds: 10));
-
       isLoading = false;
       isSubmitted = true;
       notifyListeners();
