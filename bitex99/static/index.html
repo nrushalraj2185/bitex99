@@ -500,6 +500,230 @@
 
     }
 
+    /* ═══ CUSTOMER HOME — PREMIUM GEN-Z HEADER ═══ */
+    .cust-header {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 18px 54px;
+      background: linear-gradient(135deg, #090909 0%, #181818 55%, #2a0b0b 100%);
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.26);
+    }
+    .cust-header::after {
+      content: "";
+      position: absolute;
+      left: -10%; right: -10%; bottom: -42px;
+      height: 90px;
+      background: #f8f8f8;
+      border-radius: 50% 50% 0 0;
+      opacity: 0.06;
+    }
+    .cust-header-glow {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(30px);
+      pointer-events: none;
+    }
+    .cust-glow-a {
+      width: 160px; height: 160px;
+      background: rgba(239,63,47,0.34);
+      right: -50px; top: -60px;
+    }
+    .cust-glow-b {
+      width: 110px; height: 110px;
+      background: rgba(255,255,255,0.06);
+      left: -28px; bottom: 0;
+    }
+    .cust-header-top {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cust-greeting {
+      position: relative; z-index: 2;
+      margin-top: 14px;
+    }
+    .cust-greeting .hey {
+      font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 600;
+    }
+    .cust-greeting .name {
+      font-size: 22px; font-weight: 900; color: #fff; letter-spacing: -0.5px;
+      margin-top: 2px;
+    }
+    .cust-loc-pill {
+      margin-left: auto;
+      height: 40px; padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      display: flex; align-items: center; gap: 6px;
+      font-weight: 700; font-size: 13px;
+    }
+    .cust-avatar-btn {
+      position: relative;
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg,#ef3f2f,#b91515);
+      color: #fff;
+      border: none;
+      font-weight: 900; font-size: 16px;
+      display: grid; place-items: center;
+      cursor: pointer;
+    }
+    .cust-cart-dot {
+      position: absolute;
+      top: -3px; right: -3px;
+      width: 18px; height: 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: #ef3f2f;
+      font-size: 9px;
+      font-weight: 900;
+      display: grid; place-items: center;
+      border: 2px solid #ef3f2f;
+    }
+    /* Floating search bar */
+    .cust-search-wrap {
+      position: relative; z-index: 10;
+      margin: -24px 16px 0;
+      background: #fff;
+      border-radius: 999px;
+      height: 54px;
+      display: flex; align-items: center; gap: 10px;
+      padding: 0 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+    }
+    .cust-search-wrap:focus-within {
+      box-shadow: 0 0 0 3px rgba(239,63,47,0.14), 0 12px 30px rgba(0,0,0,0.10);
+    }
+    .cust-search-wrap input {
+      flex: 1; border: none; outline: none;
+      background: transparent;
+      font-size: 14px; color: #151515;
+    }
+    .cust-search-icon { font-size: 18px; opacity: 0.45; }
+    .cust-search-clear {
+      background: none; border: none;
+      color: #999; font-size: 20px;
+      cursor: pointer; display: none;
+    }
+    /* Category scroll */
+    .cust-cats {
+      display: flex; gap: 8px;
+      overflow-x: auto; padding: 14px 16px 2px;
+      -webkit-overflow-scrolling: touch;
+      background: #f8f8f8;
+    }
+    .cust-cats::-webkit-scrollbar { display: none; }
+    .cust-cat-btn {
+      flex: 0 0 auto;
+      border: none; border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px; font-weight: 700;
+      background: #fff;
+      color: #555;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      cursor: pointer; white-space: nowrap;
+      transition: all .2s;
+    }
+    .cust-cat-btn.active {
+      background: #ef3f2f;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(239,63,47,0.28);
+    }
+    /* Restaurant grid on light bg */
+    .cust-section {
+      padding: 10px 16px 110px;
+      background: #f8f8f8;
+    }
+    .cust-section-title {
+      font-size: 16px; font-weight: 900;
+      color: #111; margin: 12px 0 10px;
+    }
+    .rest-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+      cursor: pointer;
+      transition: transform .15s;
+    }
+    .rest-card:active { transform: scale(0.98); }
+    .rest-card-img {
+      height: 148px;
+      background: linear-gradient(135deg,#351813,#2a2a2a);
+      position: relative; overflow: hidden;
+    }
+    .rest-card-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .rest-card-body { padding: 12px 14px 14px; }
+    .rest-card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+    .rest-card-name { font-weight:900; font-size:15px; color:#111; }
+    .rest-card-meta { font-size:12px; color:#777; margin-top:2px; }
+    .rest-card-row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+    .rest-tag {
+      font-size:10px; font-weight:700;
+      padding: 3px 8px; border-radius:999px;
+      background:rgba(239,63,47,0.08); color:#ef3f2f;
+    }
+    .rest-tag.green { background:rgba(34,197,94,0.1); color:#22c55e; }
+    .closed-overlay {
+      position:absolute; inset:0;
+      background:rgba(0,0,0,0.62);
+      display:grid; place-items:center;
+      color:#fff; font-weight:900; font-size:14px;
+      letter-spacing:1px;
+    }
+
+    /* Edit Profile Bottom Sheet */
+    .ep-sheet {
+      position: fixed; left:0; right:0; bottom:0;
+      z-index: 200;
+      background: #fff;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 6px 20px 40px;
+      box-shadow: 0 -12px 40px rgba(0,0,0,0.15);
+      animation: slideUp .25s cubic-bezier(.16,1,.3,1);
+    }
+    .ep-sheet-handle {
+      width: 40px; height: 4px;
+      background: #e0e0e0;
+      border-radius: 999px;
+      margin: 10px auto 18px;
+    }
+    .ep-label {
+      font-size: 11px; font-weight: 800;
+      color: #888; text-transform: uppercase;
+      letter-spacing: .5px;
+      display: block; margin-bottom: 5px;
+    }
+    .ep-input {
+      width: 100%; height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid #ebebeb;
+      padding: 0 14px;
+      font-size: 14px; color: #111;
+      background: #fafafa;
+      outline: none; margin-bottom: 12px;
+    }
+    .ep-input:focus { border-color: #ef3f2f; background: #fff; }
+    .ep-save-btn {
+      width: 100%; height: 52px;
+      border: none; border-radius: 999px;
+      background: linear-gradient(135deg,#ef3f2f,#c0190d);
+      color: #fff; font-size: 15px; font-weight: 900;
+      box-shadow: 0 10px 24px rgba(239,63,47,0.3);
+      cursor: pointer; margin-top: 4px;
+    }
+    .ep-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 199;
+    }
+
     /* Restaurant Partner Menu Tab Redesign Styles */
     .partner-menu-header {
       position: relative;
@@ -986,7 +1210,8 @@
     const forcedRole = DEV_ROLE_MAP[String(DEV_ROLE_PARAM || '').toLowerCase()] || null;
     const storageSuffix = forcedRole ? `_${forcedRole.toLowerCase()}` : '';
     const app = document.getElementById('app');
-    const state = {
+    const STATE_KEY = 'bitex_state';
+    const _defaultState = {
       role: forcedRole || 'CUSTOMER',
       phone: '',
       otpTimer: null,
@@ -1009,10 +1234,39 @@
       incoming: null,
       assignment: null,
       restaurantLive: null,
+      restaurantIsOpen: null,
       restaurantMenu: [],
       restaurantMenuSearch: '',
-      restaurantMenuCategory: 'All'
+      restaurantMenuCategory: 'All',
+      trackingOrderId: null,
+      trackingWs: null
     };
+    function saveState() {
+      try {
+        const toSave = {
+          city: state.city,
+          activeTab: state.activeTab,
+          partnerTab: state.partnerTab,
+          restaurantTab: state.restaurantTab,
+          selectedAddressId: state.selectedAddressId,
+          paymentMethod: state.paymentMethod,
+          couponCode: state.couponCode,
+          restaurantIsOpen: state.restaurantIsOpen,
+          trackingOrderId: state.trackingOrderId
+        };
+        localStorage.setItem(scopedKey(STATE_KEY), JSON.stringify(toSave));
+      } catch {}
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(scopedKey(STATE_KEY));
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        Object.assign(_defaultState, saved);
+      } catch {}
+    }
+    loadState();
+    const state = Object.assign({}, _defaultState);
 
     function scopedKey(key) { return storageSuffix ? `${key}${storageSuffix}` : key; }
     function store(key, value) { localStorage.setItem(scopedKey(key), value); }
@@ -1271,29 +1525,33 @@
       showLoginScreen();
     }
 
-    function customerShell(inner) {
+    function customerShell(inner, opts = {}) {
       const showHeader = state.activeTab !== 'profile';
+      const u = user();
+      const firstName = (u.name || 'Foodie').split(' ')[0];
+      const cartCount = state.cart?.data?.item_count || 0;
+      const isHomeTab = state.activeTab === 'home' && !state.selectedRestaurant;
       app.innerHTML = `
         <div class="app-screen">
           ${showHeader ? `
-          <header class="genz-header">
-            <div class="header-bg-blob blob-one"></div>
-            <div class="header-bg-blob blob-two"></div>
-            <div class="header-row">
+          <header class="cust-header">
+            <div class="cust-header-glow cust-glow-a"></div>
+            <div class="cust-header-glow cust-glow-b"></div>
+            <div class="cust-header-top">
               <span class="header-logo-container">${logo()}</span>
-              <button class="location-pill" id="city-change">
-                <span style="color:#ef3f2f; display:inline-flex; align-items:center;">📍</span>
-                <span>${state.city}</span>
-              </button>
-              <button class="icon-button" id="header-search-btn">🔍</button>
-              <button class="icon-button" id="header-cart-btn" style="position:relative;">
-                🛒<span id="header-cart-badge" class="badge red" style="position:absolute; top:-5px; right:-5px; font-size:10px; padding:2px 5px; min-width:16px; height:16px; display:flex; align-items:center; justify-content:center; border:none; z-index:5;">0</span>
-              </button>
-              <button class="avatar" id="header-profile-btn" style="width:34px; height:34px; border:none; cursor:pointer; font-weight:800; display:grid; place-items:center; border-radius:999px; background:var(--primary); color:#fff;">${initials()}</button>
+              <button class="cust-loc-pill" id="city-change">📍 ${state.city}</button>
+              <button class="cust-avatar-btn" id="header-profile-btn">${(u.name||u.phone||'B')[0].toUpperCase()}<span class="cust-cart-dot" id="header-cart-badge">${cartCount}</span></button>
             </div>
+            ${isHomeTab ? `<div class="cust-greeting"><div class="hey">Hey there 👋</div><div class="name">What are you craving, ${firstName}?</div></div>` : ''}
           </header>
+          ${isHomeTab ? `
+          <div class="cust-search-wrap" id="search-wrap">
+            <span class="cust-search-icon">🔍</span>
+            <input id="search" type="text" placeholder="Search biryani, pizza, restaurants..." autocomplete="off">
+            <button class="cust-search-clear" id="search-clear">✕</button>
+          </div>` : ''}
           ` : ''}
-          <main class="main-content">${inner}</main>
+          <main class="main-content" style="${showHeader && isHomeTab ? 'padding-top:16px;' : ''}">${inner}</main>
           <nav class="bottom-nav">
             ${customerTab('home','🏠','Home', state.activeTab)}
             ${customerTab('cart','🛒','Cart', state.activeTab)}
@@ -1301,31 +1559,71 @@
             ${customerTab('profile','👤','Profile', state.activeTab)}
           </nav>
         </div>`;
-      document.querySelectorAll('.bottom-nav-item').forEach(b => b.onclick = () => { state.activeTab = b.dataset.tab; showCustomerDashboard(); });
-      
+      document.querySelectorAll('.bottom-nav-item').forEach(b => b.onclick = () => { state.activeTab = b.dataset.tab; state.selectedRestaurant = null; saveState(); showCustomerDashboard(); });
+
       if (showHeader) {
-        document.getElementById('header-cart-btn').onclick = () => { state.activeTab = 'cart'; showCustomerDashboard(); };
-        document.getElementById('header-profile-btn').onclick = () => { state.activeTab = 'profile'; showCustomerDashboard(); };
-        document.getElementById('city-change').onclick = () => {
-          const city = prompt('City', state.city);
-          if (city) { state.city = city; state.selectedRestaurant = null; state.activeTab = 'home'; loadRestaurants(); }
+        const profileBtn = document.getElementById('header-profile-btn');
+        if (profileBtn) profileBtn.onclick = () => { state.activeTab = 'profile'; state.selectedRestaurant = null; saveState(); showCustomerDashboard(); };
+        const cityBtn = document.getElementById('city-change');
+        if (cityBtn) cityBtn.onclick = () => {
+          const city = prompt('Change city', state.city);
+          if (city) { state.city = city; state.selectedRestaurant = null; state.activeTab = 'home'; saveState(); renderHome(); }
         };
-        document.getElementById('header-search-btn').onclick = () => {
-          if (state.activeTab !== 'home') {
-            state.activeTab = 'home';
-            showCustomerDashboard();
-          }
-          setTimeout(() => {
-            const searchInput = document.getElementById('search');
-            if (searchInput) {
-              searchInput.focus();
-              searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-          }, 100);
+        // Search bar wiring (only on home)
+        const searchEl = document.getElementById('search');
+        const clearBtn = document.getElementById('search-clear');
+        if (searchEl) {
+          searchEl.value = state._searchQuery || '';
+          searchEl.oninput = () => {
+            const v = searchEl.value.trim();
+            if (clearBtn) clearBtn.style.display = v ? 'block' : 'none';
+            state._searchQuery = v;
+            liveSearchRestaurants(v);
+          };
+          if (state._searchQuery) { searchEl.value = state._searchQuery; if (clearBtn) clearBtn.style.display = 'block'; }
+        }
+        if (clearBtn) clearBtn.onclick = () => {
+          state._searchQuery = '';
+          if (searchEl) { searchEl.value = ''; searchEl.focus(); }
+          clearBtn.style.display = 'none';
+          liveSearchRestaurants('');
         };
       }
       refreshCartBadge();
     }
+
+    let _searchTimer = null;
+    function liveSearchRestaurants(query) {
+      // Immediate local filter on cached restaurants
+      const grid = document.getElementById('restaurant-grid');
+      if (!grid) return;
+      if (!query) {
+        // Show all cached
+        if (state.restaurants.length) {
+          grid.innerHTML = state.restaurants.map(premiumRestCard).join('');
+          grid.querySelectorAll('[data-restaurant]').forEach(c => c.onclick = () => openRestaurant(c.dataset.restaurant));
+        } else {
+          loadRestaurants();
+        }
+        return;
+      }
+      const q = query.toLowerCase();
+      const filtered = state.restaurants.filter(r => {
+        const nameMatch = r.name.toLowerCase().includes(q);
+        const cuisineMatch = (r.cuisine_types || []).some(c => c.toLowerCase().includes(q));
+        return nameMatch || cuisineMatch;
+      });
+      if (filtered.length) {
+        grid.innerHTML = filtered.map(premiumRestCard).join('');
+        grid.querySelectorAll('[data-restaurant]').forEach(c => c.onclick = () => openRestaurant(c.dataset.restaurant));
+      } else {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 20px;"><div style="font-size:40px;">🔍</div><div style="font-weight:800;font-size:16px;color:#111;margin-top:10px;">No results for "${query}"</div><div style="color:#888;font-size:13px;margin-top:6px;">Try biryani, pizza, burger...</div></div>`;
+      }
+      // Debounced API search
+      clearTimeout(_searchTimer);
+      _searchTimer = setTimeout(() => loadRestaurants(query), 500);
+    }
+
     function customerTab(key, icon, label, active) {
       return `<button class="bottom-nav-item ${active === key ? 'active' : ''}" data-tab="${key}"><span>${icon}</span><span>${label}</span></button>`;
     }
@@ -1337,66 +1635,71 @@
       if (state.activeTab === 'cart') return renderCart();
       if (state.activeTab === 'orders') return renderOrders();
       if (state.activeTab === 'profile') return renderProfile();
+      if (state.activeTab === 'track' && state.trackingOrderId) return renderOrderTracking(state.trackingOrderId);
       renderHome();
     }
 
+    function premiumRestCard(r) {
+      const img = r.image_url ? `<img src="${r.image_url}" alt="${r.name}" onerror="this.style.display='none'">` : '';
+      const cuisines = (r.cuisine_types || []).slice(0,2).join(' • ');
+      const timeMin = r.avg_delivery_time || 30;
+      return `<article class="rest-card" data-restaurant="${r.id}">
+        <div class="rest-card-img">${img}${!r.is_open ? '<div class="closed-overlay">CLOSED</div>' : ''}<span style="position:absolute;left:10px;top:10px;background:#ef3f2f;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;">40% OFF</span></div>
+        <div class="rest-card-body">
+          <div class="rest-card-top"><span class="rest-card-name">${r.name}</span><span style="background:rgba(34,197,94,0.1);color:#22c55e;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;">★ ${Number(r.rating||0).toFixed(1)}</span></div>
+          <div class="rest-card-meta">${cuisines}</div>
+          <div class="rest-card-row">
+            <span class="rest-tag">⏱ ${timeMin}–${timeMin+10} min</span>
+            <span class="rest-tag">${money(r.min_order_amount)} min</span>
+            <span class="rest-tag green">🛵 ${r.has_offers?'Free delivery':'Fast'}</span>
+          </div>
+        </div>
+      </article>`;
+    }
+
     function renderHome() {
+      const catChips = ['All','🍔 Burgers','🍕 Pizza','🍜 Biryani','🥗 Healthy','🌮 North Indian','Veg Only'];
       customerShell(`
-        <div class="search-row">
-          <input id="search" class="input" placeholder="🔍 Search restaurants or dishes..." />
-          <select id="sort" class="select"><option value="avg_rating">Top Rated</option><option value="avg_delivery_time_min">Fastest</option><option value="cost_for_two">Cost</option></select>
+        <div class="cust-cats" id="cust-cats">
+          ${catChips.map((c,i) => `<button class="cust-cat-btn ${i===0?'active':''}" data-chip="${c}">${c}</button>`).join('')}
         </div>
-        <div class="chips" id="chips">
-          ${['All','🍔 Burgers','🍕 Pizza','🍜 Biryani','🥗 Healthy','🍜 Chinese','🌮 North Indian','Veg Only'].map((c,i)=>`<button class="chip ${i===0?'active':''}" data-chip="${c}">${c}</button>`).join('')}
-        </div>
-        <div id="restaurant-grid" class="grid">${skeletons(6)}</div>`);
-      document.getElementById('search').oninput = loadRestaurants;
-      document.getElementById('sort').onchange = loadRestaurants;
-      document.querySelectorAll('.chip').forEach(chip => chip.onclick = () => {
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
+        <div class="cust-section">
+          <div class="cust-section-title" id="results-heading">🔥 Popular Near You</div>
+          <div id="restaurant-grid">${skeletons(4)}</div>
+        </div>`);
+      document.querySelectorAll('.cust-cat-btn').forEach(btn => btn.onclick = () => {
+        document.querySelectorAll('.cust-cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
         loadRestaurants();
       });
       loadRestaurants();
     }
 
-    async function loadRestaurants() {
+    async function loadRestaurants(queryOverride) {
       const grid = document.getElementById('restaurant-grid');
       if (!grid) return;
-      grid.innerHTML = skeletons(6);
-      const q = document.getElementById('search')?.value || '';
-      const sort = document.getElementById('sort')?.value || 'avg_rating';
-      const chip = document.querySelector('.chip.active')?.dataset.chip || 'All';
+      if (!state.restaurants.length) grid.innerHTML = skeletons(4);
+      const q = queryOverride !== undefined ? queryOverride : (document.getElementById('search')?.value || state._searchQuery || '');
+      const chip = document.querySelector('.cust-cat-btn.active')?.dataset.chip || 'All';
       const veg = chip === 'Veg Only';
       const cuisine = ['All','Veg Only'].includes(chip) ? '' : chip.replace(/[^\p{L}\s]/gu, '').trim();
-      const params = new URLSearchParams({ city: state.city, q, sort_by: sort, page: '1', page_size: '20' });
+      const params = new URLSearchParams({ city: state.city, q, sort_by: 'avg_rating', page: '1', page_size: '30' });
       if (veg) params.set('is_veg_only', 'true');
       if (cuisine) params.set('cuisine', cuisine);
       try {
         const data = await jsonOrError(await apiFetch(`/restaurants?${params}`));
         state.restaurants = data.data || [];
+        const heading = document.getElementById('results-heading');
+        if (heading) heading.textContent = q ? `Results for "${q}"` : (chip !== 'All' ? `🍽️ ${chip.replace(/[^\p{L}\s]/gu,'').trim()}` : '🔥 Popular Near You');
         if (!state.restaurants.length) {
-          grid.innerHTML = `<div class="empty card card-pad" style="grid-column:1/-1"><div><h2>🔍 No restaurants in ${state.city}</h2><button class="btn" onclick="loadRestaurants()">Retry</button></div></div>`;
+          grid.innerHTML = `<div style="text-align:center;padding:40px 0;"><div style="font-size:36px;">🔍</div><div style="font-weight:800;margin-top:10px;color:#111;">No restaurants found</div><div style="color:#888;font-size:13px;margin-top:6px;">Try a different city or search</div></div>`;
           return;
         }
-        grid.innerHTML = state.restaurants.map(restaurantCard).join('');
-        document.querySelectorAll('[data-restaurant]').forEach(card => card.onclick = () => openRestaurant(card.dataset.restaurant));
-      } catch (err) {
-        grid.innerHTML = `<div class="empty card card-pad" style="grid-column:1/-1"><div><h2>Could not load restaurants</h2><button class="btn" onclick="loadRestaurants()">Retry</button></div></div>`;
+        grid.innerHTML = state.restaurants.map(premiumRestCard).join('');
+        grid.querySelectorAll('[data-restaurant]').forEach(card => card.onclick = () => openRestaurant(card.dataset.restaurant));
+      } catch {
+        grid.innerHTML = `<div style="text-align:center;padding:30px;"><div style="font-weight:800;color:#111;">Could not load restaurants</div><button class="btn" style="margin-top:12px;" onclick="loadRestaurants()">Retry</button></div>`;
       }
-    }
-
-    function restaurantCard(r) {
-      const img = r.image_url ? `<img src="${r.image_url}" alt="">` : '';
-      return `<article class="card" data-restaurant="${r.id}">
-        <div class="restaurant-img">${img}<span class="badge red" style="position:absolute;left:10px;top:10px">40% OFF</span><button class="save">♡</button>${r.is_open ? '' : '<div class="closed">CLOSED</div>'}</div>
-        <div class="card-pad">
-          <div class="card-title"><span>${r.name}</span><span class="badge green">★ ${Number(r.rating || 0).toFixed(1)}</span></div>
-          <div class="secondary-text">${r.avg_delivery_time || 30}-${(r.avg_delivery_time || 30)+10} min • ${money(r.min_order_amount)} for two</div>
-          <div class="muted">${(r.cuisine_types || []).join(', ')}</div>
-          <div class="secondary-text" style="margin-top:8px">🛵 ${r.has_offers ? 'Free delivery' : 'Fast delivery'}  📍 2.3 km</div>
-        </div>
-      </article>`;
     }
     function skeletons(n) { return Array.from({length:n}, () => `<div class="skeleton"></div>`).join(''); }
 
@@ -1484,8 +1787,10 @@
     }
     function refreshCartBadge() {
       const count = state.cart?.data?.item_count || 0;
+      // Legacy cart-badge (some screens)
       const badge = document.getElementById('cart-badge');
       if (badge) badge.textContent = count;
+      // New header avatar cart dot
       const headerBadge = document.getElementById('header-cart-badge');
       if (headerBadge) headerBadge.textContent = count;
     }
@@ -1551,28 +1856,157 @@
       } catch (err) { showToast(err.message || 'Order failed', 'error'); }
     }
     function showOrderSuccess(order) {
-      document.body.insertAdjacentHTML('beforeend', `<div class="success-overlay" id="success"><div><div class="check">✓</div><h1>Order Placed! 🎉</h1><p>Order #${String(order.id).slice(0,6).toUpperCase()}</p><div class="steps">${['Placed','Confirmed','Preparing','On Way','Delivered'].map((s,i)=>`<span class="step ${i===0?'active':''}">${i===0?'●':'○'} ${s}</span>`).join('')}</div><p>Restaurant: ${order.restaurant?.name || 'BiteX99 Restaurant'}</p><p>Est. delivery: 35-40 mins</p><button class="btn" id="track">Track Order</button> <button class="btn secondary" id="home">Back to Home</button></div></div>`);
-      document.getElementById('track').onclick = () => { document.getElementById('success').remove(); state.activeTab = 'orders'; renderOrders(); };
-      document.getElementById('home').onclick = () => { document.getElementById('success').remove(); state.selectedRestaurant = null; state.activeTab = 'home'; renderHome(); };
+      const ordId = order.id || order.order_id;
+      document.body.insertAdjacentHTML('beforeend', `<div class="success-overlay" id="success"><div><div class="check">✓</div><h1>Order Placed! 🎉</h1><p>Order #${String(ordId).slice(0,6).toUpperCase()}</p><div class="steps">${['Placed','Confirmed','Preparing','On Way','Delivered'].map((s,i)=>`<span class="step ${i===0?'active':''}">\${i===0?'●':'○'} ${s}</span>`).join('')}</div><p>Restaurant: ${order.restaurant?.name || 'BiteX99 Restaurant'}</p><p>Est. delivery: 35-40 mins</p><button class="btn" id="track">Track Order</button> <button class="btn secondary" id="home">Back to Home</button></div></div>`);
+      document.getElementById('track').onclick = () => { document.getElementById('success').remove(); state.trackingOrderId = ordId; saveState(); renderOrderTracking(ordId); };
+      document.getElementById('home').onclick = () => { document.getElementById('success').remove(); state.selectedRestaurant = null; state.activeTab = 'home'; saveState(); renderHome(); };
+    }
+
+    function renderOrderTracking(orderId) {
+      if (!orderId) { state.activeTab = 'orders'; return renderOrders(); }
+      const statusSteps = [
+        { key: 'PLACED', icon: '📋', label: 'Order Placed' },
+        { key: 'CONFIRMED', icon: '✅', label: 'Confirmed by Restaurant' },
+        { key: 'PREPARING', icon: '👨‍🍳', label: 'Being Prepared' },
+        { key: 'READY_FOR_PICKUP', icon: '📦', label: 'Ready for Pickup' },
+        { key: 'OUT_FOR_DELIVERY', icon: '🛵', label: 'Out for Delivery' },
+        { key: 'DELIVERED', icon: '🎉', label: 'Delivered' }
+      ];
+      customerShell(`
+        <div style="padding:16px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+            <button id="track-back" style="border:none;background:#f0f0f0;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer;">←</button>
+            <h2 style="margin:0;">Track Order</h2>
+          </div>
+          <div id="track-status" style="background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,0.06);margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+              <div style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#ef3f2f,#b91515);display:grid;place-items:center;font-size:22px;">🛵</div>
+              <div>
+                <div style="font-weight:800;font-size:16px;" id="track-headline">Loading status...</div>
+                <div style="color:#777;font-size:13px;" id="track-subline">Fetching live update...</div>
+              </div>
+              <div style="margin-left:auto;" id="track-badge"></div>
+            </div>
+            <div id="track-timeline">${statusSteps.map((s,i) => `
+              <div class="track-step" data-step="${s.key}" style="display:flex;gap:12px;padding:10px 0;opacity:0.35;">
+                <div style="display:flex;flex-direction:column;align-items:center;">
+                  <div class="track-dot" style="width:32px;height:32px;border-radius:999px;background:#eee;display:grid;place-items:center;font-size:15px;flex-shrink:0;">${s.icon}</div>
+                  ${i < statusSteps.length-1 ? '<div style="width:2px;flex:1;min-height:20px;background:#eee;margin:3px auto;"></div>' : ''}
+                </div>
+                <div style="padding-top:6px;">
+                  <div style="font-weight:700;font-size:14px;">${s.label}</div>
+                  <div class="track-time" style="color:#999;font-size:12px;"></div>
+                </div>
+              </div>`).join('')}
+            </div>
+          </div>
+          <div id="track-agent-card" style="display:none;background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,0.06);margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:46px;height:46px;border-radius:999px;background:linear-gradient(135deg,#ef3f2f,#b91515);display:grid;place-items:center;color:#fff;font-size:22px;">🛵</div>
+              <div style="flex:1;">
+                <div style="font-weight:800;" id="agent-name">Delivery Agent</div>
+                <div style="color:#777;font-size:13px;" id="agent-phone"></div>
+              </div>
+              <a id="agent-call" href="#" style="border:none;background:#111;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:12px;text-decoration:none;">📞 Call</a>
+            </div>
+          </div>
+          <button class="btn secondary" style="width:100%;" id="track-orders-btn">← View All Orders</button>
+        </div>`);
+      document.getElementById('track-back').onclick = () => { state.activeTab = 'orders'; saveState(); renderOrders(); };
+      document.getElementById('track-orders-btn').onclick = () => { state.activeTab = 'orders'; saveState(); renderOrders(); };
+
+      async function refreshTrackingStatus() {
+        try {
+          const o = await jsonOrError(await apiFetch(`/orders/${orderId}`));
+          if (!o) return;
+          const currentStepIdx = statusSteps.findIndex(s => s.key === o.status);
+          document.getElementById('track-headline').textContent = `Order from ${o.restaurant?.name || 'Restaurant'}`;
+          document.getElementById('track-subline').textContent = `#${String(orderId).slice(0,8).toUpperCase()} • ${money(o.total_amount)}`;
+          document.getElementById('track-badge').innerHTML = orderBadge(o.status);
+          document.querySelectorAll('.track-step').forEach((el, idx) => {
+            const isDone = idx <= currentStepIdx;
+            el.style.opacity = isDone ? '1' : '0.35';
+            const dot = el.querySelector('.track-dot');
+            if (dot) dot.style.background = isDone ? 'linear-gradient(135deg,#ef3f2f,#b91515)' : '#eee';
+          });
+          if (o.delivery_partner) {
+            const card = document.getElementById('track-agent-card');
+            if (card) {
+              card.style.display = 'block';
+              const agName = document.getElementById('agent-name');
+              const agPhone = document.getElementById('agent-phone');
+              const agCall = document.getElementById('agent-call');
+              if (agName) agName.textContent = o.delivery_partner.name || 'Delivery Agent';
+              if (agPhone) agPhone.textContent = o.delivery_partner.phone || '';
+              if (agCall) agCall.href = `tel:${o.delivery_partner.phone || ''}`;
+            }
+          }
+        } catch {}
+      }
+      refreshTrackingStatus();
+      if (state.trackingWs) { try { state.trackingWs.close(); } catch {} }
+      const ws = connectCustomerOrderSocket(orderId);
+      state.trackingWs = ws;
+      if (ws) {
+        ws.onmessage = e => {
+          try {
+            const data = JSON.parse(e.data);
+            const status = data.status || data.event;
+            showToast(`Order update: ${status}`, 'info');
+            refreshTrackingStatus();
+          } catch {}
+        };
+        ws.onerror = () => {};
+      }
     }
 
     async function renderOrders() {
-      customerShell(`<h2>My Orders</h2><div id="orders-box">${skeletons(3)}</div>`);
+      customerShell(`
+        <div style="padding:16px 0 4px;">
+          <h2 style="margin:0 0 14px;font-size:20px;font-weight:900;color:#111;">My Orders</h2>
+          <div id="orders-box">${skeletons(3)}</div>
+        </div>`,
+        { lightBg: true });
       try {
         const data = await jsonOrError(await apiFetch('/orders?page=1&limit=10'));
         state.orders = data.data || [];
-        document.getElementById('orders-box').innerHTML = state.orders.map(orderCard).join('') || '<div class="empty">No orders yet</div>';
+        document.getElementById('orders-box').innerHTML = state.orders.map(orderCard).join('') ||
+          `<div style="text-align:center;padding:60px 20px;"><div style="font-size:40px;">📦</div><div style="font-weight:800;font-size:16px;color:#111;margin-top:12px;">No orders yet</div><div style="color:#888;font-size:13px;margin-top:6px;">Order from a restaurant to see it here</div></div>`;
         document.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => openReviewSheet(b.dataset.rate));
         document.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => cancelOrder(b.dataset.cancel));
-      } catch { document.getElementById('orders-box').innerHTML = '<div class="empty">Could not load orders</div>'; }
+        document.querySelectorAll('[data-track]').forEach(b => b.onclick = () => { state.trackingOrderId = b.dataset.track; saveState(); renderOrderTracking(state.trackingOrderId); });
+      } catch { document.getElementById('orders-box').innerHTML = '<div style="text-align:center;padding:40px;"><div style="font-weight:800;color:#111;">Could not load orders</div><button class="btn" style="margin-top:12px;" onclick="renderOrders()">Retry</button></div>'; }
     }
     function orderBadge(s) {
-      const map = { PLACED:'blue', CONFIRMED:'blue', PREPARING:'amber', OUT_FOR_DELIVERY:'amber', DELIVERED:'green', CANCELLED:'red', FAILED:'gray' };
-      return `<span class="badge ${map[s] || 'gray'}">${s}</span>`;
+      const map = { PLACED:'blue', CONFIRMED:'blue', PREPARING:'amber', READY_FOR_PICKUP:'amber', OUT_FOR_DELIVERY:'amber', DELIVERED:'green', CANCELLED:'red', FAILED:'gray' };
+      const label = { PLACED:'Placed', CONFIRMED:'Confirmed', PREPARING:'Preparing', READY_FOR_PICKUP:'Ready for Pickup', OUT_FOR_DELIVERY:'On the Way', DELIVERED:'Delivered', CANCELLED:'Cancelled', FAILED:'Failed' };
+      return `<span class="badge ${map[s] || 'gray'}">${label[s] || s}</span>`;
     }
     function orderCard(o) {
       const canCancel = ['PLACED','CONFIRMED'].includes(o.status);
-      return `<article class="card card-pad" style="margin-bottom:12px"><div class="row"><strong>🏪 ${o.restaurant_name || o.restaurant?.name || 'Restaurant'}</strong>${orderBadge(o.status)}</div><p class="secondary-text">${o.item_count || 'Items'} item(s)</p><div class="row"><strong>${money(o.total_amount)}</strong><span>${new Date(o.created_at).toLocaleString()}</span></div><div class="row"><button class="btn secondary">Reorder</button>${o.status === 'DELIVERED' ? `<button class="btn" data-rate="${o.id}">Rate Order</button>` : ''}${canCancel ? `<button class="btn secondary" data-cancel="${o.id}">Cancel</button>` : ''}</div></article>`;
+      const isActive = ['PLACED','CONFIRMED','PREPARING','READY_FOR_PICKUP','OUT_FOR_DELIVERY'].includes(o.status);
+      const restName = o.restaurant_name || o.restaurant?.name || 'Restaurant';
+      const initial = restName[0].toUpperCase();
+      const dateStr = o.created_at ? new Date(o.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+      return `<article style="background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,0.06);">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ef3f2f,#b91515);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;flex-shrink:0;">${initial}</div>
+          <div style="flex:1;">
+            <div style="font-weight:900;font-size:14px;color:#111;">${restName}</div>
+            <div style="font-size:11px;color:#888;margin-top:2px;">${dateStr}</div>
+          </div>
+          ${orderBadge(o.status)}
+        </div>
+        <div style="background:#f8f8f8;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;color:#555;">${o.item_count || '?'} item(s)</span>
+          <strong style="font-size:15px;color:#111;">${money(o.total_amount)}</strong>
+        </div>
+        <div style="display:flex;gap:8px;">
+          ${isActive ? `<button class="btn" style="flex:1;font-size:13px;" data-track="${o.id}">🛵 Track</button>` : `<button class="btn secondary" style="flex:1;font-size:13px;">Reorder</button>`}
+          ${o.status === 'DELIVERED' ? `<button class="btn" style="flex:1;font-size:13px;background:#f59e0b;" data-rate="${o.id}">⭐ Rate</button>` : ''}
+          ${canCancel ? `<button class="btn secondary" style="flex:1;font-size:13px;color:#ef4444;border-color:#ef4444;" data-cancel="${o.id}">✕ Cancel</button>` : ''}
+        </div>
+      </article>`;
     }
     async function cancelOrder(id) {
       const reason = prompt('Cancellation reason');
@@ -1591,37 +2025,37 @@
     }
 
     async function renderProfile() {
-      const u = user();
+      // Always fetch fresh user data from backend
+      let u = user();
+      try {
+        const fresh = await jsonOrError(await apiFetch('/users/me'));
+        if (fresh) {
+          u = fresh;
+          localStorage.setItem(scopedKey(USER_KEY), JSON.stringify(fresh));
+        }
+      } catch {}
+      const uInitial = (u.name || u.phone || 'B')[0].toUpperCase();
       customerShell(`
         <div class="profile-screen">
           <section class="profile-hero">
             <div class="profile-blob blob-one"></div>
             <div class="profile-blob blob-two"></div>
-            <h1>Profile</h1>
+            <h1>My Profile</h1>
             <p>Manage your BiteX99.in account</p>
           </section>
 
           <section class="profile-content">
             <div class="user-card">
-              <div class="avatar">${initials()}</div>
+              <div class="avatar">${uInitial}</div>
               <div class="user-info">
                 <h2>${u.name || 'BiteX99 User'}</h2>
                 <p>${u.phone || ''}</p>
-                <span>${state.city}</span>
+                <span>${u.email || state.city}</span>
               </div>
-              <button class="edit-profile-btn" id="edit-profile-trigger">Edit</button>
+              <button class="edit-profile-btn" id="edit-profile-trigger">Edit ✏️</button>
             </div>
 
-            <!-- Edit Profile Form (Collapsed/Hidden by default) -->
-            <div class="settings-card hidden" id="profile-edit-section" style="margin-top: 18px; padding: 18px;">
-              <h3 style="margin-top: 0; color: #151515; font-weight:800;">Edit Profile</h3>
-              <input id="profile-name" class="input" placeholder="Name" value="${u.name || ''}" style="color: #111; background: #f0f0f0; border: 1px solid #ccc; margin-bottom: 10px;">
-              <input id="profile-email" class="input" placeholder="Email" value="${u.email || ''}" style="color: #111; background: #f0f0f0; border: 1px solid #ccc; margin-bottom: 15px;">
-              <div style="display: flex; gap: 10px;">
-                <button class="btn" id="save-profile" style="flex: 1;">Save</button>
-                <button class="btn secondary" id="cancel-profile-edit" style="color: #ef3f2f; border-color: #ef3f2f; flex: 1; background:transparent;">Cancel</button>
-              </div>
-            </div>
+            <!-- Edit Profile inline section removed – using premium bottom sheet instead -->
 
             <div class="quick-actions">
               <button class="quick-card" id="quick-orders-btn">
@@ -1704,10 +2138,87 @@
               Logout
             </button>
           </section>
-        </div>
+        </div>`);
+      // Bind profile events
+      document.getElementById('logout-btn').onclick = logout;
+      document.getElementById('quick-orders-btn').onclick = () => { state.activeTab = 'orders'; saveState(); renderOrders(); };
+      document.getElementById('settings-addresses-btn').onclick = async () => {
+        const section = document.getElementById('profile-addresses-section');
+        section.classList.toggle('hidden');
+        if (!section.classList.contains('hidden')) {
+          try {
+            const addrs = await jsonOrError(await apiFetch('/addresses'));
+            const list = document.getElementById('profile-addresses-list');
+            list.innerHTML = (addrs || []).map(a => `<div style="padding:10px;background:#f8f8f8;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;"><div><strong style="font-size:13px;">${a.label}</strong><p style="margin:2px 0;font-size:12px;color:#777;">${a.full_address}</p></div><button onclick="deleteAddress('${a.id}')" style="border:none;background:transparent;color:#ef3f2f;font-size:18px;cursor:pointer;">🗑</button></div>`).join('') || '<p style="color:#777;font-size:13px;">No saved addresses</p>';
+            document.getElementById('profile-add-address-btn').onclick = openAddressSheet;
+          } catch {}
+        }
+      };
+      // Premium Edit Profile bottom sheet
+      document.getElementById('edit-profile-trigger').onclick = () => openEditProfileSheet(u);
+    }
     async function deleteAddress(id) {
       await apiFetch(`/addresses/${id}`, { method: 'DELETE' });
       renderProfile();
+    }
+
+    function openEditProfileSheet(u) {
+      // Remove any existing sheet
+      document.getElementById('ep-backdrop')?.remove();
+      document.getElementById('ep-sheet')?.remove();
+
+      const backdrop = document.createElement('div');
+      backdrop.className = 'ep-backdrop';
+      backdrop.id = 'ep-backdrop';
+      document.body.appendChild(backdrop);
+
+      const sheet = document.createElement('div');
+      sheet.className = 'ep-sheet';
+      sheet.id = 'ep-sheet';
+      sheet.innerHTML = `
+        <div class="ep-sheet-handle"></div>
+        <div style="font-weight:900;font-size:18px;color:#111;margin-bottom:18px;">Edit Profile ✏️</div>
+        <label class="ep-label">Display Name</label>
+        <input id="ep-name" class="ep-input" placeholder="Your name" value="${u.name || ''}">
+        <label class="ep-label">Phone</label>
+        <input id="ep-phone" class="ep-input" placeholder="Phone" value="${u.phone || ''}" readonly style="opacity:0.6;">
+        <label class="ep-label">Email</label>
+        <input id="ep-email" class="ep-input" type="email" placeholder="Email address" value="${u.email || ''}">
+        <label class="ep-label">Town / Area</label>
+        <input id="ep-town" class="ep-input" placeholder="Your town" value="${u.town || state.city || ''}">
+        <button class="ep-save-btn" id="ep-save">Save Changes</button>
+        <button style="width:100%;margin-top:10px;background:none;border:none;color:#888;font-size:14px;cursor:pointer;" id="ep-cancel">Cancel</button>`;
+      document.body.appendChild(sheet);
+
+      const close = () => { backdrop.remove(); sheet.remove(); };
+      backdrop.onclick = close;
+      document.getElementById('ep-cancel').onclick = close;
+      document.getElementById('ep-save').onclick = async () => {
+        const btn = document.getElementById('ep-save');
+        btn.textContent = 'Saving...';
+        btn.disabled = true;
+        const name = document.getElementById('ep-name').value.trim();
+        const email = document.getElementById('ep-email').value.trim();
+        const town = document.getElementById('ep-town').value.trim();
+        try {
+          const payload = {};
+          if (name) payload.name = name;
+          if (email) payload.email = email;
+          if (town) payload.town = town;
+          const updated = await jsonOrError(await apiFetch('/users/me', { method: 'PATCH', body: JSON.stringify(payload) }));
+          if (updated) {
+            localStorage.setItem(scopedKey(USER_KEY), JSON.stringify(updated));
+            if (town) state.city = town;
+          }
+          close();
+          showToast('✅ Profile updated!');
+          renderProfile();
+        } catch (err) {
+          btn.textContent = 'Save Changes';
+          btn.disabled = false;
+          showToast(err.detail || err.message || 'Could not save', 'error');
+        }
+      };
     }
 
     function showPartnerKyc() {
@@ -1758,20 +2269,195 @@
     }
     function connectPartnerSockets() {
       if (!canUseSocket('DELIVERY_PARTNER', 'ADMIN')) return;
-      const ws = new WebSocket(`ws://localhost:8000/api/v1/ws/partner/orders?token=${getToken()}`);
-      ws.onmessage = e => { const data = JSON.parse(e.data); if (data.event === 'NEW_ORDER') { state.incoming = data; renderPartnerActive(); } if (data.event === 'INCENTIVE_EARNED') showToast(data.message); };
+      const wsUrl = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/v1/ws/partner/orders?token=${getToken()}`;
+      const ws = new WebSocket(wsUrl);
+      ws.onmessage = e => {
+        try {
+          const data = JSON.parse(e.data);
+          if (data.event === 'NEW_ORDER' || data.event === 'ORDER_ASSIGNMENT') {
+            state.incoming = data;
+            showToast('🔔 New delivery request!', 'info');
+            if (state.partnerTab === 'active') renderPartnerActive();
+          }
+          if (data.event === 'INCENTIVE_EARNED') showToast(data.message);
+        } catch {}
+      };
       ws.onclose = e => { if (e.code === 4003 || e.code === 4001 || e.code === 1000) { console.log(`Partner WS closed ${e.code}: ${e.reason} — not reconnecting`); return; } setTimeout(connectPartnerSockets, 3000); };
-      const locWs = new WebSocket(`ws://localhost:8000/api/v1/ws/partner/location?token=${getToken()}`);
+      const locWsUrl = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/v1/ws/partner/location?token=${getToken()}`;
+      const locWs = new WebSocket(locWsUrl);
       locWs.onclose = e => { if (e.code === 4003 || e.code === 4001 || e.code === 1000) { console.log(`Location WS closed ${e.code}: ${e.reason}`); return; } };
       setInterval(() => navigator.geolocation.getCurrentPosition(pos => locWs.readyState === 1 && locWs.send(JSON.stringify({ latitude: pos.coords.latitude, longitude: pos.coords.longitude, speed_kmph: (pos.coords.speed || 0) * 3.6, heading_degrees: pos.coords.heading || 0 }))), 5000);
     }
     function connectCustomerOrderSocket(orderId) {
       if (!canUseSocket('CUSTOMER', 'ADMIN') || !orderId) return null;
-      return new WebSocket(`ws://localhost:8000/api/v1/ws/orders/${orderId}?token=${getToken()}`);
+      const wsUrl = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/v1/ws/orders/${orderId}?token=${getToken()}`;
+      return new WebSocket(wsUrl);
     }
-    function renderPartnerActive() {
-      const incoming = state.incoming ? `<div class="card card-pad"><h2>🔔 New Delivery Request</h2><p>Burger Barn</p><p>Classic Burger x2, Coke x1</p><p>📍 2.3 km away</p><p>💰 Estimated: Rs 55</p><div class="progress"><span style="width:70%"></span></div><div class="row"><button class="btn secondary">✗ Reject</button><button class="btn">✓ Accept</button></div></div>` : `<div class="empty"><div><h1>🛵</h1><h2>You're online and ready!</h2><p>Waiting for orders...</p><div class="pulse" style="margin:auto"></div><p>Today: Rs 385 earned • 8 deliveries</p></div></div>`;
-      partnerShell(incoming);
+    async function renderPartnerActive() {
+      partnerShell(`<div id="partner-active-content">${skeletons(2)}</div>`);
+      try {
+        // Check for active assignment first
+        const activeRes = await apiFetch('/partner/assignments/active');
+        const activeData = activeRes ? await activeRes.json().catch(() => null) : null;
+        const activeAssignment = activeData?.active_assignment || (activeData && !activeData.active_assignment && activeData.id ? activeData : null);
+
+        if (activeAssignment && activeAssignment.id) {
+          state.assignment = activeAssignment;
+          renderActiveAssignment(activeAssignment);
+          return;
+        }
+
+        // No active assignment - show incoming or waiting screen
+        if (state.incoming) {
+          const inc = state.incoming;
+          const orderData = inc.order || inc;
+          document.getElementById('partner-active-content').innerHTML = `
+            <div style="background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,0.1);margin-bottom:16px;border:2px solid #ef3f2f;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+                <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ef3f2f,#b91515);display:grid;place-items:center;font-size:22px;">🔔</div>
+                <div>
+                  <div style="font-weight:900;font-size:16px;">New Delivery Request!</div>
+                  <div style="color:#ef3f2f;font-size:12px;font-weight:700;">Act quickly before it expires</div>
+                </div>
+              </div>
+              <div style="background:#f8f8f8;border-radius:14px;padding:14px;margin-bottom:14px;">
+                <div style="font-weight:800;margin-bottom:4px;">🏪 ${orderData.restaurant?.name || orderData.restaurant_name || 'Restaurant'}</div>
+                <div style="font-size:12px;color:#555;margin-bottom:4px;">📍 ${orderData.restaurant?.address || orderData.restaurant_address || 'Pickup location'}</div>
+                <div style="font-size:13px;color:#333;margin-bottom:4px;">${(orderData.items || []).map(i => `${i.quantity}x ${i.name}`).join(', ') || 'Order items'}</div>
+                <div style="font-size:12px;color:#777;">🏠 Drop: ${orderData.delivery_address?.full_address || orderData.customer_address || 'Customer location'}</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <div><div style="font-size:11px;color:#777;">ORDER VALUE</div><div style="font-weight:900;font-size:18px;">${money(orderData.total_amount || orderData.order_amount)}</div></div>
+                <div><div style="font-size:11px;color:#777;">YOUR EARNINGS</div><div style="font-weight:900;font-size:18px;color:#22c55e;">${money(orderData.delivery_fee || orderData.partner_earning || 55)}</div></div>
+                <div><div style="font-size:11px;color:#777;">DISTANCE</div><div style="font-weight:900;font-size:18px;">${(orderData.distance_km || 2.3).toFixed(1)} km</div></div>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <button id="inc-reject" class="btn secondary" style="flex:1;">✗ Reject</button>
+                <button id="inc-accept" class="btn" style="flex:2;">✓ Accept Delivery</button>
+              </div>
+            </div>`;
+          const assignId = inc.assignment_id || inc.id;
+          document.getElementById('inc-accept').onclick = async () => {
+            try {
+              await jsonOrError(await apiFetch(`/partner/assignments/${assignId}/accept`, { method:'POST', body:'{}' }));
+              state.incoming = null;
+              showToast('Assignment accepted!');
+              renderPartnerActive();
+            } catch (err) { showToast(err.detail || err.message || 'Failed to accept', 'error'); }
+          };
+          document.getElementById('inc-reject').onclick = async () => {
+            try {
+              await apiFetch(`/partner/assignments/${assignId}/reject`, { method:'POST', body: JSON.stringify({ reason: 'Not available' }) });
+              state.incoming = null;
+              renderPartnerActive();
+            } catch { state.incoming = null; renderPartnerActive(); }
+          };
+        } else {
+          document.getElementById('partner-active-content').innerHTML = `
+            <div class="empty"><div>
+              <h1>🛵</h1>
+              <h2>You're online and ready!</h2>
+              <p>Waiting for a delivery request...</p>
+              <div class="pulse" style="margin:auto"></div>
+            </div></div>`;
+        }
+      } catch (err) {
+        document.getElementById('partner-active-content').innerHTML = `<div class="empty"><div><h2>Go Online to receive orders</h2><button class="btn" onclick="toggleDuty()">Go Online</button></div></div>`;
+      }
+    }
+
+    function renderActiveAssignment(a) {
+      const statusFlow = [
+        { status: 'ACCEPTED', label: 'Assignment Accepted', icon: '✅' },
+        { status: 'REACHED_RESTAURANT', label: 'At Restaurant', icon: '🏪' },
+        { status: 'PICKED_UP', label: 'Order Picked Up', icon: '📦' },
+        { status: 'REACHED_CUSTOMER', label: 'At Customer Location', icon: '🏠' },
+        { status: 'DELIVERED', label: 'Delivered', icon: '🎉' }
+      ];
+      const curIdx = statusFlow.findIndex(s => s.status === a.status);
+      const order = a.order || {};
+      const restaurant = order.restaurant || a.restaurant || {};
+      const customer = order.customer || a.customer || {};
+      const delivAddr = order.delivery_address || a.delivery_address || {};
+
+      let actionHtml = '';
+      if (a.status === 'ACCEPTED') {
+        actionHtml = `<button class="btn" style="width:100%;margin-top:16px;" id="pa-arrived">🏪 I've Arrived at Restaurant</button>`;
+      } else if (a.status === 'REACHED_RESTAURANT') {
+        actionHtml = `<button class="btn" style="width:100%;margin-top:16px;background:#f59e0b;" id="pa-pickup">📦 Order Picked Up</button>`;
+      } else if (a.status === 'PICKED_UP') {
+        actionHtml = `<button class="btn" style="width:100%;margin-top:16px;" id="pa-reached">🏠 Arrived at Customer</button>`;
+      } else if (a.status === 'REACHED_CUSTOMER') {
+        actionHtml = `
+          <div style="margin-top:16px;">
+            <div style="font-weight:700;margin-bottom:8px;font-size:13px;">Enter OTP from customer:</div>
+            <div style="display:flex;gap:8px;">
+              <input id="delivery-otp" class="input" placeholder="6-digit OTP" maxlength="6" inputmode="numeric" style="flex:1;color:#111;background:#f0f0f0;border:1px solid #ccc;">
+              <button class="btn" id="pa-deliver">✓ Deliver</button>
+            </div>
+          </div>`;
+      }
+
+      document.getElementById('partner-active-content').innerHTML = `
+        <div style="background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,0.1);margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ef3f2f,#b91515);display:grid;place-items:center;font-size:22px;">🛵</div>
+            <div>
+              <div style="font-weight:900;font-size:16px;">Active Delivery</div>
+              <div style="color:#777;font-size:12px;">#${String(a.id).slice(0,8).toUpperCase()}</div>
+            </div>
+            <span class="badge amber" style="margin-left:auto;">${a.status}</span>
+          </div>
+
+          <div style="background:#f8f8f8;border-radius:14px;padding:14px;margin-bottom:14px;">
+            <div style="font-weight:800;margin-bottom:4px;">🏪 Pickup: ${restaurant.name || 'Restaurant'}</div>
+            <div style="font-size:12px;color:#555;margin-bottom:8px;">${restaurant.address || restaurant.full_address || ''}</div>
+            <div style="font-weight:800;margin-bottom:4px;">🏠 Drop: ${customer.name || 'Customer'}</div>
+            <div style="font-size:12px;color:#555;">${delivAddr.full_address || delivAddr || ''}</div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <button onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(restaurant.address || '')}','_blank')" class="btn secondary" style="flex:1;font-size:12px;">📍 Restaurant Map</button>
+            <button onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(delivAddr.full_address || delivAddr || '')}','_blank')" class="btn secondary" style="flex:1;font-size:12px;">📍 Customer Map</button>
+          </div>
+
+          <div style="font-size:13px;color:#555;padding:10px;background:#f8f8f8;border-radius:10px;margin-bottom:8px;">${(order.items || []).map(i => `${i.quantity}x ${i.name}`).join(', ') || 'Order items'}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${money(order.total_amount || a.order_amount)}</strong>
+            <span style="color:#22c55e;font-weight:700;">Earn: ${money(a.partner_earning || a.delivery_fee || 55)}</span>
+          </div>
+          ${actionHtml}
+        </div>
+
+        <div style="background:#fff;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
+          <div style="font-weight:800;margin-bottom:10px;">Progress</div>
+          ${statusFlow.map((s,i) => `
+            <div style="display:flex;gap:10px;padding:8px 0;opacity:${i <= curIdx ? '1' : '0.3'};">
+              <div style="width:28px;height:28px;border-radius:999px;background:${i <= curIdx ? 'linear-gradient(135deg,#ef3f2f,#b91515)' : '#eee'};display:grid;place-items:center;font-size:13px;flex-shrink:0;">${s.icon}</div>
+              <div style="font-weight:700;font-size:13px;padding-top:4px;">${s.label}</div>
+            </div>`).join('')}
+        </div>`;
+
+      const aId = a.id;
+      const paBtn = id => document.getElementById(id);
+      if (paBtn('pa-arrived')) paBtn('pa-arrived').onclick = async () => {
+        try { await jsonOrError(await apiFetch(`/partner/assignments/${aId}/reached-restaurant`, { method:'POST', body:'{}' })); showToast('Marked: Arrived at Restaurant 🏪'); renderPartnerActive(); }
+        catch (err) { showToast(err.detail || err.message || 'Error', 'error'); }
+      };
+      if (paBtn('pa-pickup')) paBtn('pa-pickup').onclick = async () => {
+        try { await jsonOrError(await apiFetch(`/partner/assignments/${aId}/picked-up`, { method:'POST', body:'{}' })); showToast('Order picked up 📦'); renderPartnerActive(); }
+        catch (err) { showToast(err.detail || err.message || 'Error', 'error'); }
+      };
+      if (paBtn('pa-reached')) paBtn('pa-reached').onclick = async () => {
+        try { await jsonOrError(await apiFetch(`/partner/assignments/${aId}/reached-customer`, { method:'POST', body:'{}' })); showToast('Arrived at customer location 🏠'); renderPartnerActive(); }
+        catch (err) { showToast(err.detail || err.message || 'Error', 'error'); }
+      };
+      if (paBtn('pa-deliver')) paBtn('pa-deliver').onclick = async () => {
+        const otp = document.getElementById('delivery-otp')?.value?.trim();
+        if (!otp || otp.length < 4) return showToast('Enter a valid OTP', 'error');
+        try { await jsonOrError(await apiFetch(`/partner/assignments/${aId}/deliver`, { method:'POST', body: JSON.stringify({ otp }) })); showToast('🎉 Delivery completed! Great work!'); state.assignment = null; renderPartnerActive(); }
+        catch (err) { showToast(err.detail || err.message || 'Wrong OTP or error', 'error'); }
+      };
     }
     async function renderPartnerEarnings() {
       partnerShell(`<h2>Earnings</h2><div id="earn-box">${skeletons(2)}</div>`);
@@ -1783,8 +2469,63 @@
     async function renderPartnerStats() {
       partnerShell(`<section class="card card-pad"><h2>ZFE00001 • GOLD</h2><p>★ 4.8 rating • 234 deliveries</p><div class="grid"><div>Acceptance Rate: 94.5%</div><div>Completion Rate: 97.2%</div><div>Avg Delivery: 28 min</div><div>On-time Rate: 91%</div></div><p>Total earnings: Rs 12,840</p><p>Total km: 1,240 km</p></section>`);
     }
-    function renderPartnerProfile() {
-      partnerShell(`<section class="card card-pad"><h2>Partner Profile</h2><p>FE ID: ZFE00001</p><p>Vehicle type: BIKE</p><p>Vehicle number: KA01AB1234</p><button class="btn secondary">Edit</button></section>`);
+    async function renderPartnerProfile() {
+      partnerShell(`<div id="partner-profile-content">${skeletons(2)}</div>`);
+      let u = user();
+      // Try to refresh user data from backend
+      try {
+        const fresh = await jsonOrError(await apiFetch('/users/me'));
+        if (fresh) { u = fresh; localStorage.setItem(scopedKey(USER_KEY), JSON.stringify(fresh)); }
+      } catch {}
+      const p = u.partner || {};
+      document.getElementById('partner-profile-content').innerHTML = `
+        <div style="background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,0.08);margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+            <div style="width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#ef3f2f,#b91515);display:grid;place-items:center;color:#fff;font-size:26px;font-weight:800;">${(u.name || u.phone || 'P')[0].toUpperCase()}</div>
+            <div>
+              <div style="font-weight:900;font-size:18px;">${u.name || 'Delivery Partner'}</div>
+              <div style="color:#777;font-size:13px;">${u.phone || ''}</div>
+              <div style="margin-top:4px;display:inline-block;background:rgba(239,63,47,0.08);color:#ef3f2f;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;">FE ID: ${p.fe_id || 'Pending'}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div style="background:#f8f8f8;border-radius:14px;padding:12px;">
+              <div style="font-size:11px;color:#777;font-weight:700;">VEHICLE TYPE</div>
+              <div style="font-weight:800;margin-top:4px;">${p.vehicle_type || '—'}</div>
+            </div>
+            <div style="background:#f8f8f8;border-radius:14px;padding:12px;">
+              <div style="font-size:11px;color:#777;font-weight:700;">VEHICLE NO.</div>
+              <div style="font-weight:800;margin-top:4px;">${p.vehicle_number || '—'}</div>
+            </div>
+            <div style="background:#f8f8f8;border-radius:14px;padding:12px;">
+              <div style="font-size:11px;color:#777;font-weight:700;">STATUS</div>
+              <div style="font-weight:800;margin-top:4px;color:#22c55e;">${p.status || u.partner_status || '—'}</div>
+            </div>
+            <div style="background:#f8f8f8;border-radius:14px;padding:12px;">
+              <div style="font-size:11px;color:#777;font-weight:700;">RATING</div>
+              <div style="font-weight:800;margin-top:4px;">★ ${Number(p.rating || 5).toFixed(1)}</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label style="font-size:12px;font-weight:800;color:#555;text-transform:uppercase;display:block;margin-bottom:6px;">Display Name</label>
+            <input id="partner-name-input" class="input" value="${u.name || ''}" style="color:#111;background:#f0f0f0;border:1px solid #ddd;margin-bottom:10px;">
+            <button class="btn" style="width:100%;" id="save-partner-profile">Save Profile</button>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
+          <button class="settings-row" style="color:#ef4444;" onclick="logout()">
+            <span style="font-size:20px;">🚪</span>
+            <div><strong>Logout</strong><span>Sign out of your account</span></div>
+          </button>
+        </div>`;
+      document.getElementById('save-partner-profile').onclick = async () => {
+        const name = document.getElementById('partner-name-input').value.trim();
+        try {
+          const updated = await jsonOrError(await apiFetch('/users/me', { method:'PATCH', body: JSON.stringify({ name }) }));
+          if (updated) localStorage.setItem(scopedKey(USER_KEY), JSON.stringify(updated));
+          showToast('Profile saved!');
+        } catch (err) { showToast(err.message || 'Could not save', 'error'); }
+      };
     }
     function openMaps(lat, lng) { window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`, '_blank'); }
 
@@ -1793,9 +2534,23 @@
     }
 
     function restaurantShell(inner) {
-      app.innerHTML = `<section class="app-shell"><nav class="topbar"><strong>${user().restaurant?.name || 'Restaurant'}</strong><button class="status-pill" id="open-toggle">● OPEN</button><button class="btn secondary" onclick="logout()">Logout</button></nav><div class="content" style="padding-bottom: 120px;">${inner}</div><nav class="partner-bottom-nav">${partnerTabHtml('orders','📦','Orders',state.restaurantTab)}${partnerTabHtml('menu','🍽️','Menu',state.restaurantTab)}${partnerTabHtml('analytics','📊','Analytics',state.restaurantTab)}${partnerTabHtml('payouts','₹','Payouts',state.restaurantTab)}${partnerTabHtml('profile','👤','Profile',state.restaurantTab)}</nav></section>`;
-      document.querySelectorAll('.partner-tab-btn').forEach(b => b.onclick = () => { state.restaurantTab = b.dataset.tab; showRestaurantDashboard(); });
-      document.getElementById('open-toggle').onclick = async () => { await apiFetch('/restaurant/profile/open-toggle', { method:'POST', body: JSON.stringify({ is_open: false }) }); showToast('Availability updated'); };
+      const isOpen = state.restaurantIsOpen !== false;
+      const toggleLabel = isOpen ? '🟢 OPEN' : '🔴 CLOSED';
+      app.innerHTML = `<section class="app-shell"><nav class="topbar"><strong>${user().restaurant?.name || 'Restaurant'}</strong><button class="status-pill" id="open-toggle" style="background:${isOpen ? 'rgba(34,197,94,.15)' : 'rgba(239,68,68,.15)'};color:${isOpen ? '#22c55e' : '#ef4444'};border-color:${isOpen ? 'rgba(34,197,94,.3)' : 'rgba(239,68,68,.3)'}">${toggleLabel}</button><button class="btn secondary" onclick="logout()">Logout</button></nav><div class="content" style="padding-bottom: 120px;">${inner}</div><nav class="partner-bottom-nav">${partnerTabHtml('orders','📦','Orders',state.restaurantTab)}${partnerTabHtml('menu','🍽️','Menu',state.restaurantTab)}${partnerTabHtml('analytics','📊','Analytics',state.restaurantTab)}${partnerTabHtml('payouts','₹','Payouts',state.restaurantTab)}${partnerTabHtml('profile','👤','Profile',state.restaurantTab)}</nav></section>`;
+      document.querySelectorAll('.partner-tab-btn').forEach(b => b.onclick = () => { state.restaurantTab = b.dataset.tab; saveState(); showRestaurantDashboard(); });
+      document.getElementById('open-toggle').onclick = async () => {
+        const nowOpen = state.restaurantIsOpen !== false;
+        const newOpen = !nowOpen;
+        try {
+          await jsonOrError(await apiFetch('/restaurant/profile/open-toggle', { method:'POST', body: JSON.stringify({ is_open: newOpen }) }));
+          state.restaurantIsOpen = newOpen;
+          saveState();
+          showToast(newOpen ? '🟢 Restaurant is now OPEN' : '🔴 Restaurant is now CLOSED');
+          showRestaurantDashboard();
+        } catch (err) {
+          showToast(err.message || 'Could not update status', 'error');
+        }
+      };
     }
     function showRestaurantDashboard() {
       if (state.restaurantTab === 'menu') return renderRestaurantMenu();
@@ -1810,16 +2565,94 @@
       try {
         const data = await jsonOrError(await apiFetch('/restaurant/orders/live'));
         const groups = ['placed','confirmed','preparing','ready'];
-        document.getElementById('live-orders').innerHTML = groups.map(g => `<section class="card card-pad"><h3>${g.toUpperCase()}</h3>${(data[g] || []).map(restaurantOrderCard).join('') || '<p class="secondary-text">None</p>'}</section>`).join('');
+        const groupLabels = { placed:'🔔 New Orders', confirmed:'✅ Confirmed', preparing:'👨‍🍳 Preparing', ready:'📦 Ready for Pickup' };
+        const allOrders = [];
+        groups.forEach(g => (data[g] || []).forEach(o => allOrders.push({...o, _group: g})));
+        if (!allOrders.length) {
+          document.getElementById('live-orders').innerHTML = '<div class="empty" style="grid-column:1/-1"><div><h2>🎉 No live orders right now</h2><p>New orders will appear here in real-time</p></div></div>';
+          return;
+        }
+        document.getElementById('live-orders').innerHTML = groups.map(g => {
+          const items = data[g] || [];
+          if (!items.length) return '';
+          return `<section class="card card-pad"><h3 style="margin:0 0 12px;">${groupLabels[g]}</h3>${items.map(o => restaurantOrderCard(o, g)).join('')}</section>`;
+        }).filter(Boolean).join('');
+        document.querySelectorAll('[data-accept]').forEach(b => b.onclick = async () => {
+          const id = b.dataset.accept;
+          const prepTime = parseInt(prompt('Preparation time (minutes):', '25') || '25');
+          if (!prepTime || prepTime < 5) return showToast('Enter a valid prep time', 'error');
+          try {
+            await jsonOrError(await apiFetch(`/restaurant/orders/${id}/accept`, { method:'POST', body: JSON.stringify({ preparation_time: prepTime }) }));
+            showToast('Order accepted!');
+            renderRestaurantOrders();
+          } catch (err) { showToast(err.detail || err.message || 'Failed to accept order', 'error'); }
+        });
+        document.querySelectorAll('[data-reject]').forEach(b => b.onclick = async () => {
+          const id = b.dataset.reject;
+          const reason = prompt('Reject reason (OUT_OF_STOCK, RESTAURANT_CLOSING, HIGH_DEMAND, OTHER):','OUT_OF_STOCK');
+          if (!reason) return;
+          try {
+            await jsonOrError(await apiFetch(`/restaurant/orders/${id}/reject`, { method:'POST', body: JSON.stringify({ reason: reason.toUpperCase(), description: '' }) }));
+            showToast('Order rejected');
+            renderRestaurantOrders();
+          } catch (err) { showToast(err.detail || err.message || 'Failed to reject', 'error'); }
+        });
+        document.querySelectorAll('[data-preparing]').forEach(b => b.onclick = async () => {
+          const id = b.dataset.preparing;
+          try {
+            await jsonOrError(await apiFetch(`/restaurant/orders/${id}/preparing`, { method:'POST', body:'{}' }));
+            showToast('Order marked as preparing 👨‍🍳');
+            renderRestaurantOrders();
+          } catch (err) { showToast(err.detail || err.message || 'Error', 'error'); }
+        });
+        document.querySelectorAll('[data-ready]').forEach(b => b.onclick = async () => {
+          const id = b.dataset.ready;
+          try {
+            await jsonOrError(await apiFetch(`/restaurant/orders/${id}/ready`, { method:'POST', body:'{}' }));
+            showToast('Order is ready for pickup! Delivery agent notified 🛵');
+            renderRestaurantOrders();
+          } catch (err) { showToast(err.detail || err.message || 'Error', 'error'); }
+        });
       } catch { document.getElementById('live-orders').innerHTML = '<div class="empty">Could not load live orders</div>'; }
     }
-    function restaurantOrderCard(o) {
-      return `<div class="card card-pad" style="margin-bottom:10px"><strong>#${String(o.id).slice(0,6)}</strong><p>${money(o.total_amount)}</p><div class="row"><button class="btn secondary">✗ Reject</button><button class="btn">✓ Accept</button></div></div>`;
+    function restaurantOrderCard(o, group) {
+      const items = (o.items || []).map(i => `${i.quantity}x ${i.name}`).join(', ') || 'Items';
+      const delivAddr = o.delivery_address?.full_address || o.delivery_address || '';
+      let actionHtml = '';
+      if (group === 'placed') {
+        actionHtml = `<div class="row" style="gap:8px;margin-top:10px;"><button class="btn secondary" style="flex:1;font-size:12px;" data-reject="${o.id}">✗ Reject</button><button class="btn" style="flex:1;font-size:12px;" data-accept="${o.id}">✓ Accept</button></div>`;
+      } else if (group === 'confirmed') {
+        actionHtml = `<button class="btn" style="width:100%;margin-top:10px;font-size:12px;" data-preparing="${o.id}">👨‍🍳 Start Preparing</button>`;
+      } else if (group === 'preparing') {
+        actionHtml = `<button class="btn" style="width:100%;margin-top:10px;font-size:12px;background:#22c55e;" data-ready="${o.id}">✅ Mark as Ready</button>`;
+      } else if (group === 'ready') {
+        actionHtml = `<div style="margin-top:10px;padding:8px;background:rgba(34,197,94,0.1);border-radius:8px;color:#22c55e;font-weight:700;font-size:12px;text-align:center;">📦 Awaiting Delivery Agent</div>`;
+      }
+      return `<div class="card card-pad" style="margin-bottom:10px;background:#fff;border-radius:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:13px;">#${String(o.id).slice(0,8).toUpperCase()}</strong>
+          <span class="badge ${group === 'placed' ? 'blue' : group === 'confirmed' ? 'blue' : group === 'preparing' ? 'amber' : 'green'}" style="font-size:11px;">${group.toUpperCase()}</span>
+        </div>
+        <p style="margin:6px 0 2px;font-size:13px;color:#555;">${items}</p>
+        ${delivAddr ? `<p style="margin:2px 0;font-size:11px;color:#888;">📍 ${delivAddr}</p>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+          <strong style="font-size:15px;">${money(o.total_amount)}</strong>
+          <span style="font-size:11px;color:#888;">${o.created_at ? new Date(o.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) : ''}</span>
+        </div>
+        ${actionHtml}
+      </div>`;
     }
     function connectRestaurantSocket() {
       if (!canUseSocket('RESTAURANT_PARTNER', 'ADMIN')) return;
-      const ws = new WebSocket(`ws://localhost:8000/api/v1/ws/restaurant/orders?token=${getToken()}`);
-      ws.onmessage = e => { const data = JSON.parse(e.data); if (data.event === 'NEW_ORDER') { showToast('New restaurant order', 'info'); renderRestaurantOrders(); } };
+      const wsUrl = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/v1/ws/restaurant/orders?token=${getToken()}`;
+      const ws = new WebSocket(wsUrl);
+      ws.onmessage = e => {
+        try {
+          const data = JSON.parse(e.data);
+          if (data.event === 'NEW_ORDER') { showToast('🔔 New order received!', 'info'); renderRestaurantOrders(); }
+          if (data.event === 'ORDER_CANCELLED') { showToast('⚠️ Order was cancelled', 'info'); renderRestaurantOrders(); }
+        } catch {}
+      };
       ws.onclose = e => { if (e.code === 4003 || e.code === 4001 || e.code === 1000) { console.log(`Restaurant WS closed ${e.code}: ${e.reason} — not reconnecting`); return; } setTimeout(connectRestaurantSocket, 3000); };
     }
     function getSampleMenuItems() {
@@ -2299,7 +3132,72 @@
       try { const p = await jsonOrError(await apiFetch('/restaurant/payouts')); document.getElementById('payouts').innerHTML = (p.data || p || []).map(x=>`<div class="row"><span>${x.period_start || 'Period'}</span><span>${money(x.net_payout || x.amount)} ${x.status}</span></div>`).join(''); } catch {}
     }
     async function renderRestaurantProfile() {
-      restaurantShell(`<section class="card card-pad"><h2>Restaurant info</h2><input class="input" placeholder="Name"><input class="input" style="margin-top:10px" placeholder="Cuisine"><button class="btn full">Save Profile</button></section><section class="card card-pad"><h3>Weekly timings</h3><p>Mon-Sun: 10:00 - 23:00</p><button class="btn secondary">Edit</button></section><section class="card card-pad"><h3>Offers</h3><button class="btn">+ Create Offer</button></section><section class="card card-pad"><h3>Recent Reviews</h3><button class="btn secondary">Respond</button></section>`);
+      restaurantShell(`<div id="rest-profile-content">${skeletons(3)}</div>`);
+      let u = user();
+      try {
+        const fresh = await jsonOrError(await apiFetch('/users/me'));
+        if (fresh) { u = fresh; localStorage.setItem(scopedKey(USER_KEY), JSON.stringify(fresh)); }
+      } catch {}
+      const r = u.restaurant || {};
+      // Also try to load live restaurant data
+      try {
+        const profileData = await jsonOrError(await apiFetch('/restaurant/profile'));
+        if (profileData) {
+          Object.assign(r, profileData);
+          if (typeof profileData.is_open === 'boolean') {
+            state.restaurantIsOpen = profileData.is_open;
+            saveState();
+          }
+        }
+      } catch {}
+      document.getElementById('rest-profile-content').innerHTML = `
+        <div style="background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,0.08);margin-bottom:16px;">
+          <h3 style="margin:0 0 14px;font-size:16px;font-weight:900;">Restaurant Info</h3>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:11px;font-weight:800;color:#777;text-transform:uppercase;display:block;margin-bottom:4px;">Restaurant Name</label>
+            <input id="rp-name" class="input" value="${r.name || ''}" style="color:#111;background:#f0f0f0;border:1px solid #ddd;">
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:11px;font-weight:800;color:#777;text-transform:uppercase;display:block;margin-bottom:4px;">Cuisine Types</label>
+            <input id="rp-cuisine" class="input" value="${(r.cuisine_types || []).join(', ')}" style="color:#111;background:#f0f0f0;border:1px solid #ddd;">
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:11px;font-weight:800;color:#777;text-transform:uppercase;display:block;margin-bottom:4px;">Address</label>
+            <input id="rp-address" class="input" value="${r.address || r.full_address || ''}" style="color:#111;background:#f0f0f0;border:1px solid #ddd;">
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="font-size:11px;font-weight:800;color:#777;text-transform:uppercase;display:block;margin-bottom:4px;">Min Order (Rs)</label>
+            <input id="rp-min" type="number" class="input" value="${r.min_order_amount || 100}" style="color:#111;background:#f0f0f0;border:1px solid #ddd;">
+          </div>
+          <button class="btn" style="width:100%;" id="rp-save">Save Profile</button>
+        </div>
+        <div style="background:#fff;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,0.06);margin-bottom:16px;">
+          <h3 style="margin:0 0 10px;font-size:14px;font-weight:900;">Status</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-weight:800;">${state.restaurantIsOpen !== false ? '🟢 Currently OPEN' : '🔴 Currently CLOSED'}</div>
+              <div style="font-size:12px;color:#777;margin-top:2px;">Customers can ${state.restaurantIsOpen !== false ? '' : 'not '}place orders</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:24px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
+          <button class="settings-row" style="color:#ef4444;" onclick="logout()">
+            <span style="font-size:20px;">🚪</span>
+            <div><strong>Logout</strong><span>Sign out of your account</span></div>
+          </button>
+        </div>`;
+      document.getElementById('rp-save').onclick = async () => {
+        try {
+          const payload = {
+            name: document.getElementById('rp-name').value,
+            cuisine_types: document.getElementById('rp-cuisine').value.split(',').map(s => s.trim()).filter(Boolean),
+            address: document.getElementById('rp-address').value,
+            min_order_amount: parseFloat(document.getElementById('rp-min').value) || 100
+          };
+          await jsonOrError(await apiFetch('/restaurant/profile', { method:'PATCH', body: JSON.stringify(payload) }));
+          showToast('Profile updated!');
+        } catch (err) { showToast(err.detail || err.message || 'Could not save profile', 'error'); }
+      };
     }
 
     if (getToken()) routeAfterLogin();

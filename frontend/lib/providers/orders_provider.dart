@@ -25,6 +25,7 @@ final activeOrderProvider =
 
 class OrdersController extends AsyncNotifier<List<OrderModel>> {
   final _service = OrderService();
+  StreamSubscription<OrderModel>? _wsSub;
 
   @override
   Future<List<OrderModel>> build() async {
@@ -36,6 +37,13 @@ class OrdersController extends AsyncNotifier<List<OrderModel>> {
           .map((item) => OrderModel.fromJson(Map<String, dynamic>.from(item)))
           .toList());
     }
+
+    _wsSub?.cancel();
+    _wsSub = WsService.instance.customerOrderStream.listen((updatedOrder) {
+      refreshOrders();
+    });
+    ref.onDispose(() => _wsSub?.cancel());
+
     if (ref.read(authProvider).valueOrNull == null) {
       return state.valueOrNull ?? [];
     }
@@ -134,6 +142,13 @@ class ActiveOrderController extends StateNotifier<OrderModel?> {
   }
 
   void setActive(OrderModel? order) {
+    if (state?.id == order?.id) {
+      state = order;
+      if (order != null && (order.status == 'delivered' || order.status == 'cancelled')) {
+        _stopLive();
+      }
+      return;
+    }
     state = order;
     _stopLive();
     if (order == null ||

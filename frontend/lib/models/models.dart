@@ -660,7 +660,7 @@ class OrderModel {
       orderItems: typedItems,
       totalAmount: _asDoubleValue(data['totalAmount'] ?? data['total_amount']),
       paymentMethod: (data['paymentMethod'] ?? data['payment_method'] ?? 'cash').toString(),
-      landmark: (data['landmark'] ?? address['landmark'] ?? address['full_address'] ?? '')?.toString() ?? '',
+      landmark: (data['customerAddress'] ?? data['customer_address'] ?? data['landmark'] ?? address['landmark'] ?? address['full_address'] ?? '')?.toString() ?? '',
       status: _normalizeStatus(data['status']),
       pickupCode: (data['pickupCode'] ?? data['pickup_code'] ?? data['pickupOtp'] ?? data['pickup_otp'])?.toString(),
       deliveryOtp: (data['deliveryOtp'] ?? data['delivery_otp'] ?? data['otp'])?.toString(),
@@ -748,7 +748,9 @@ class MenuItemModel {
       category: data['category'] ?? 'Other',
       name: data['name'] ?? '',
       description: data['description'] ?? '',
-      price: (data['price'] ?? 0).toDouble(),
+      price: data['price'] is num
+          ? (data['price'] as num).toDouble()
+          : (double.tryParse(data['price']?.toString() ?? '') ?? 0.0),
       imageUrl: data['imageUrl'] ?? '',
       isVeg: data['isVeg'] ?? true,
       isAvailable: data['isAvailable'] ?? true,
@@ -764,7 +766,9 @@ class MenuItemModel {
       category: json['category'] ?? '',
       name: json['name'] ?? '',
       description: json['description'] ?? '',
-      price: (json['price'] ?? 0.0).toDouble(),
+      price: json['price'] is num
+          ? (json['price'] as num).toDouble()
+          : (double.tryParse(json['price']?.toString() ?? '') ?? 0.0),
       imageUrl: json['imageUrl'] ?? '',
       isVeg: json['isVeg'] ?? true,
       isAvailable: avail,

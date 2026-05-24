@@ -312,12 +312,31 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with TickerProviderSt
       );
     } on OtpCooldownException catch (e) {
       if (mounted) setState(() { _sendingOtp = false; _globalError = e.message; });
-    } on NetworkException catch (e) {
-      if (mounted) setState(() { _sendingOtp = false; _globalError = e.message; });
+    } on NetworkException catch (_) {
+      // Local mode: backend unreachable but verifyPhone() silently succeeded.
+      // The OTP screen is shown; user can proceed with OTP 123456.
+      if (mounted) setState(() {
+        _sendingOtp = false;
+        _otpSent = true;
+        _globalError = null;
+      });
+      _startResendTimer();
+      Future.delayed(const Duration(milliseconds: 100), () {
+        if (mounted) _otpFocus[0].requestFocus();
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('🔒 Offline mode: use OTP 123456 to continue.'),
+            backgroundColor: Color(0xFF1A1A1A),
+            duration: Duration(seconds: 4),
+          ),
+        );
+      }
     } on ApiException catch (e) {
       if (mounted) setState(() { _sendingOtp = false; _globalError = e.message; });
     } catch (e) {
-      if (mounted) setState(() { _sendingOtp = false; _globalError = 'Failed to send OTP'; });
+      if (mounted) setState(() { _sendingOtp = false; _globalError = 'Failed to send OTP. Please try again.'; });
     }
   }
 
@@ -349,12 +368,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with TickerProviderSt
       );
     } on OtpCooldownException catch (e) {
       if (mounted) setState(() { _sendingOtp = false; _globalError = e.message; });
-    } on NetworkException catch (e) {
-      if (mounted) setState(() { _sendingOtp = false; _globalError = e.message; });
+    } on NetworkException catch (_) {
+      // Local mode: just reset the timer
+      if (mounted) setState(() => _sendingOtp = false);
+      _startResendTimer();
+      _otpFocus[0].requestFocus();
     } on ApiException catch (e) {
       if (mounted) setState(() { _sendingOtp = false; _globalError = e.message; });
     } catch (e) {
-      if (mounted) setState(() { _sendingOtp = false; _globalError = 'Failed to resend OTP'; });
+      if (mounted) setState(() { _sendingOtp = false; _globalError = 'Failed to resend OTP.'; });
     }
   }
 
@@ -406,14 +428,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with TickerProviderSt
 
       setState(() => _verifyingOtp = false);
       _navigateByRole(roleStr);
-    } on InvalidOtpException catch (e) {
-      if (mounted) { setState(() { _verifyingOtp = false; _otpError = e.message; }); _shakeCtrl.forward(from: 0); }
-    } on NetworkException catch (e) {
-      if (mounted) setState(() { _verifyingOtp = false; _globalError = e.message; });
+    } on InvalidOtpException catch (_) {
+      if (mounted) {
+        setState(() {
+          _verifyingOtp = false;
+          _otpError = 'Incorrect OTP. Hint: use 123456 in offline mode.';
+        });
+        _shakeCtrl.forward(from: 0);
+      }
+    } on NetworkException catch (_) {
+      if (mounted) setState(() { _verifyingOtp = false; _globalError = 'Backend unavailable. Use OTP 123456 to continue.'; });
     } on ApiException catch (e) {
       if (mounted) setState(() { _verifyingOtp = false; _otpError = e.message; });
     } catch (e) {
-      if (mounted) { setState(() { _verifyingOtp = false; _otpError = 'Verification failed'; }); _shakeCtrl.forward(from: 0); }
+      if (mounted) {
+        setState(() {
+          _verifyingOtp = false;
+          _otpError = 'Verification failed. Please try again.';
+        });
+        _shakeCtrl.forward(from: 0);
+      }
     }
   }
 
@@ -541,24 +575,37 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with TickerProviderSt
           SizedBox(height: R.hp(3.0)),
           
           if (_globalError != null) ...[
-            Container(
-              padding: EdgeInsets.all(R.wp(3.0)),
-              decoration: BoxDecoration(
-                color: Colors.red.shade50,
-                borderRadius: BorderRadius.circular(R.wp(2.0)),
-                border: Border.all(color: Colors.red.shade200),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.error_outline, color: Colors.red.shade700, size: R.wp(5.0)),
-                  SizedBox(width: R.wp(2.0)),
-                  Expanded(
-                    child: Text(
-                      _globalError!,
-                      style: TextStyle(color: Colors.red.shade700, fontSize: R.sp(3.5)),
+            AnimatedOpacity(
+              opacity: _globalError != null ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 300),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: R.wp(3.5), vertical: R.hp(1.5)),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF5F5),
+                  borderRadius: BorderRadius.circular(R.wp(3.0)),
+                  border: Border.all(color: const Color(0xFFEF3F2F).withOpacity(0.35), width: 1),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.info_outline_rounded, color: Color(0xFFEF3F2F), size: 20),
+                    SizedBox(width: R.wp(2.5)),
+                    Expanded(
+                      child: Text(
+                        _globalError!,
+                        style: TextStyle(
+                          color: const Color(0xFFB91C1C),
+                          fontSize: R.sp(3.4),
+                          fontWeight: FontWeight.w600,
+                          height: 1.4,
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                    GestureDetector(
+                      onTap: () => setState(() => _globalError = null),
+                      child: const Icon(Icons.close_rounded, color: Color(0xFFEF3F2F), size: 18),
+                    ),
+                  ],
+                ),
               ),
             ),
             SizedBox(height: R.hp(2.0)),

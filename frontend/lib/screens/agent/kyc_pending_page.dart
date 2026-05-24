@@ -15,51 +15,23 @@ class KYCPendingPage extends StatefulWidget {
 
 class _KYCPendingPageState extends State<KYCPendingPage> {
   Timer? _timer;
-  bool _isApprovedLocal = false;
   bool _isProcessing = false;
 
   @override
   void initState() {
     super.initState();
-    _startApprovalTimer();
+    _startStatusPolling();
   }
 
-  void _startApprovalTimer() {
-    _timer = Timer(const Duration(seconds: 10), () async {
+  void _startStatusPolling() {
+    // Poll the backend every 5 seconds to check if the admin has approved
+    _timer = Timer.periodic(const Duration(seconds: 5), (timer) async {
       if (!mounted || _isProcessing) return;
-      _isProcessing = true;
-
       final prov = context.read<DeliveryProvider>();
       try {
-        if (prov.currentAgentId.isNotEmpty) {
-          // Auto approve the agent on the backend
-          await AgentService().approveAgent(prov.currentAgentId);
-        }
-        
-        if (mounted) {
-          setState(() {
-            _isApprovedLocal = true;
-          });
-          
-          // Wait 1.5 seconds to show the verification successful screen for visual feedback, then refresh provider status to transition
-          await Future.delayed(const Duration(milliseconds: 1500));
-          
-          if (mounted) {
-            await prov.refreshKYCStatus();
-          }
-        }
+        await prov.refreshKYCStatus();
       } catch (e) {
-        debugPrint('Error auto-approving delivery agent: $e');
-        // Fallback: update local UI and refresh status anyway
-        if (mounted) {
-          setState(() {
-            _isApprovedLocal = true;
-          });
-          await Future.delayed(const Duration(milliseconds: 1500));
-          if (mounted) {
-            await prov.refreshKYCStatus();
-          }
-        }
+        debugPrint('Error checking KYC status: $e');
       }
     });
   }
@@ -74,7 +46,7 @@ class _KYCPendingPageState extends State<KYCPendingPage> {
   Widget build(BuildContext context) {
     R.init(context);
     final prov = context.watch<DeliveryProvider>();
-    final isApproved = prov.kycStatus == KYCStatus.approved || _isApprovedLocal;
+    final isApproved = prov.kycStatus == KYCStatus.approved;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -111,8 +83,33 @@ class _KYCPendingPageState extends State<KYCPendingPage> {
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: R.hp(6.0)),
-              if (!isApproved)
+              if (!isApproved) ...[
                 const CircularProgressIndicator(color: Colors.orange),
+                SizedBox(height: R.hp(3.0)),
+                OutlinedButton.icon(
+                  onPressed: _isProcessing
+                      ? null
+                      : () async {
+                          setState(() => _isProcessing = true);
+                          try {
+                            await prov.refreshKYCStatus();
+                          } catch (e) {
+                            debugPrint('Error manually refreshing KYC status: $e');
+                          } finally {
+                            if (mounted) {
+                              setState(() => _isProcessing = false);
+                            }
+                          }
+                        },
+                  icon: const Icon(Icons.refresh, color: Colors.orange),
+                  label: const Text('Check Status Now', style: TextStyle(color: Colors.orange)),
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(color: Colors.orange),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  ),
+                ),
+              ],
               if (isApproved)
                 SizedBox(
                   width: double.infinity,
@@ -135,3 +132,4 @@ class _KYCPendingPageState extends State<KYCPendingPage> {
     );
   }
 }
+

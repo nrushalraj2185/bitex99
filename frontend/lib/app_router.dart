@@ -2,12 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/local_storage.dart';
 import 'core/navigation.dart';
 import 'models/models.dart';
 import 'providers/auth_provider.dart';
 import 'providers/orders_provider.dart';
-import 'screens/agent/delivery_dashboard_page.dart';
+import 'providers/restaurants_provider.dart';
+import 'services/restaurant_service.dart';
+
+
 import 'screens/admin/admin_panel.dart';
+import 'screens/agent/delivery_dashboard_page.dart';
 import 'screens/customer/cart_screen.dart';
 import 'screens/customer/category_page.dart';
 import 'screens/customer/customer_home.dart';
@@ -19,9 +24,9 @@ import 'screens/onboarding/splash_screen.dart';
 import 'screens/restaurant/restaurant_main.dart';
 import 'screens/restaurant/restaurant_partner_page.dart';
 import 'screens/restaurant/restaurant_waiting_screen.dart';
-import 'services/restaurant_service.dart';
-import 'widgets/floating_nav_bar.dart';
+
 import 'widgets/global_cart_bar.dart';
+import 'widgets/floating_nav_bar.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -64,21 +69,44 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/notifications-onboarding',
         builder: (_, __) => const NotificationOnboardingScreen(),
       ),
-      GoRoute(
-        path: '/home/restaurants',
-        builder: (_, __) => const _CustomerShell(index: 0),
-      ),
-      GoRoute(
-        path: '/home/cart',
-        builder: (_, __) => const _CustomerShell(index: 1),
-      ),
-      GoRoute(
-        path: '/home/orders',
-        builder: (_, __) => const _CustomerShell(index: 2),
-      ),
-      GoRoute(
-        path: '/home/profile',
-        builder: (_, __) => const _CustomerShell(index: 3),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return _CustomerShell(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/home/restaurants',
+                builder: (context, state) => const CustomerHome(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/home/cart',
+                builder: (context, state) => const CartScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/home/orders',
+                builder: (context, state) => const _OrdersTab(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/home/profile',
+                builder: (context, state) => const _ProfileTab(),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: '/restaurant/:id',
@@ -103,7 +131,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return CategoryPage(category: name);
         },
       ),
-      GoRoute(path: '/checkout', builder: (_, __) => const _CustomerShell(index: 1)),
+      GoRoute(path: '/checkout', redirect: (_, __) => '/home/cart'),
       GoRoute(
         path: '/order/:id/tracking',
         builder: (_, state) => OrderTracking(orderId: state.pathParameters['id']!),
@@ -163,36 +191,17 @@ class _RouterRefresh extends ChangeNotifier {
   }
 }
 
-class _CustomerShell extends StatefulWidget {
-  final int index;
-  const _CustomerShell({required this.index});
-
-  @override
-  State<_CustomerShell> createState() => _CustomerShellState();
-}
-
-class _CustomerShellState extends State<_CustomerShell> {
-  late int _index = widget.index;
-  final _screens = const [
-    CustomerHome(),
-    CartScreen(),
-    _OrdersTab(),
-    _ProfileTab(),
-  ];
-
-  @override
-  void didUpdateWidget(covariant _CustomerShell oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.index != _index) _index = widget.index;
-  }
+class _CustomerShell extends StatelessWidget {
+  final StatefulNavigationShell navigationShell;
+  const _CustomerShell({required this.navigationShell});
 
   @override
   Widget build(BuildContext context) {
-    final hideCart = _index == 1;
+    final hideCart = navigationShell.currentIndex == 1;
     return Scaffold(
       body: Stack(
         children: [
-          IndexedStack(index: _index, children: _screens),
+          navigationShell,
           // Global cart bar floats above the nav pill
           if (!hideCart)
             const Positioned(
@@ -206,7 +215,7 @@ class _CustomerShellState extends State<_CustomerShell> {
             bottom: 16,
             left: 16,
             right: 16,
-            child: FloatingNavBar(currentIndex: _index),
+            child: FloatingNavBar(currentIndex: navigationShell.currentIndex),
           ),
         ],
       ),
@@ -576,6 +585,20 @@ class _ProfileTab extends ConsumerWidget {
                       title: 'Help & Support',
                       subtitle: 'FAQs and customer care',
                       onTap: () {},
+                    ),
+                    _buildSettingsRow(
+                      icon: Icons.refresh,
+                      title: 'Reset Local Data',
+                      subtitle: 'Clear all cached data for debugging',
+                      onTap: () async {
+                        await LocalStorage.clearAll();
+                        // Refresh providers after clearing data
+                        ref.read(restaurantsProvider.notifier).refreshRestaurants();
+                        ref.read(ordersProvider.notifier).refreshOrders();
+                        ScaffoldMessenger.of(rootNavigatorKey.currentContext!).showSnackBar(
+                          const SnackBar(content: Text('Local data reset.')),
+                        );
+                      },
                     ),
                   ],
                 ),

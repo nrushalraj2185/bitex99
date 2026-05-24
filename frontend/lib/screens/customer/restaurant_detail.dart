@@ -54,8 +54,6 @@ class _RestaurantDetailState extends ConsumerState<RestaurantDetail> {
         setState(() {
           if (items.isNotEmpty) {
             _menuItems = items;
-          } else {
-            _menuItems = getFullMenu(widget.restaurantId);
           }
           _isLoadingMenu = false;
         });
@@ -63,7 +61,6 @@ class _RestaurantDetailState extends ConsumerState<RestaurantDetail> {
     } catch (_) {
       if (mounted) {
         setState(() {
-          _menuItems = getFullMenu(widget.restaurantId);
           _isLoadingMenu = false;
         });
       }
@@ -205,6 +202,17 @@ class _RestaurantDetailState extends ConsumerState<RestaurantDetail> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _Header(restaurant: restaurant, imageUrl: resolvedImageUrl),
+                if (!restaurant.isOpen)
+                  Container(
+                    width: double.infinity,
+                    color: const Color(0xFFEF3F2F),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: const Text(
+                      'CURRENTLY UNAVAILABLE',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1.2),
+                    ),
+                  ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: R.wp(4.0), vertical: R.hp(1.5)),
                   child: Column(
@@ -247,7 +255,7 @@ class _RestaurantDetailState extends ConsumerState<RestaurantDetail> {
                     ),
                   )
                 else
-                  ..._menuItems.map((item) => _buildMenuItemRow(item, _getItemCount(item.id, cart))),
+                  ..._menuItems.map((item) => _buildMenuItemRow(item, _getItemCount(item.id, cart), restaurant.isOpen)),
                 SizedBox(height: R.hp(14.0)), // padding to avoid bottom navigation/cart overlap
               ],
             ),
@@ -437,7 +445,7 @@ class _RestaurantDetailState extends ConsumerState<RestaurantDetail> {
     );
   }
 
-  Widget _buildMenuItemRow(MenuItemModel item, int count) {
+  Widget _buildMenuItemRow(MenuItemModel item, int count, bool isOpen) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       margin: const EdgeInsets.only(bottom: 12),
@@ -533,7 +541,7 @@ class _RestaurantDetailState extends ConsumerState<RestaurantDetail> {
                 ),
               ),
               const SizedBox(width: 16),
-              _buildItemImageAndButton(item, count),
+              _buildItemImageAndButton(item, count, isOpen),
             ],
           ),
           const SizedBox(height: 20),
@@ -543,7 +551,7 @@ class _RestaurantDetailState extends ConsumerState<RestaurantDetail> {
     );
   }
 
-  Widget _buildItemImageAndButton(MenuItemModel item, int count) {
+  Widget _buildItemImageAndButton(MenuItemModel item, int count, bool isOpen) {
     return Stack(
       alignment: Alignment.bottomCenter,
       clipBehavior: Clip.none,
@@ -595,14 +603,26 @@ class _RestaurantDetailState extends ConsumerState<RestaurantDetail> {
                 ),
               ],
             ),
-            child: _buildAddButton(item, count),
+            child: _buildAddButton(item, count, isOpen),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildAddButton(MenuItemModel item, int count) {
+  Widget _buildAddButton(MenuItemModel item, int count, bool isOpen) {
+    if (!isOpen) {
+      return const Center(
+        child: Text(
+          'CLOSED',
+          style: TextStyle(
+            color: Colors.grey,
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+          ),
+        ),
+      );
+    }
     if (!item.available) {
       return const Center(
         child: Text(

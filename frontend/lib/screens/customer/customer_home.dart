@@ -281,11 +281,18 @@ class _CustomerHomeState extends ConsumerState<CustomerHome> {
                     SizedBox(height: R.hp(1.0)),
                     restaurants.when(
                       data: (items) => items.isEmpty
-                          ? ListView.builder(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              itemCount: mockRestaurantsList.length,
-                              itemBuilder: (context, index) => _buildMockRestaurantCard(mockRestaurantsList[index]),
+                          ? Center(
+                              child: Padding(
+                                padding: EdgeInsets.all(R.wp(10.0)),
+                                child: Text(
+                                  'No restaurants found near you.',
+                                  style: TextStyle(
+                                    fontSize: R.sp(4.0),
+                                    color: kMutedText,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
                             )
                           : ListView.builder(
                               shrinkWrap: true,

@@ -17,12 +17,12 @@ class ApiClient {
   void initialize() {
     if (_initialized) return;
     _dio = Dio(BaseOptions(
-      baseUrl: ApiConstants.apiBase,
+      baseUrl: 'http://127.0.0.1:8000/api/flutter/v1',
       connectTimeout: const Duration(seconds: 15),
       receiveTimeout: const Duration(seconds: 30),
       headers: {'Content-Type': 'application/json'},
     ));
-    debugPrint('API connecting to: ${ApiConstants.baseIP}:${ApiConstants.basePort}');
+    debugPrint('API connecting to: 127.0.0.1:8000');
 
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
