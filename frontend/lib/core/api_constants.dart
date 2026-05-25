@@ -29,14 +29,14 @@ class ApiConstants {
   static const String _configuredIP = String.fromEnvironment('BITEX_API_HOST');
   static String get baseIP {
     if (_configuredIP.isNotEmpty) return _configuredIP;
-    return kIsWeb ? 'localhost' : _deviceIP;
+    return kIsWeb ? '127.0.0.1' : _deviceIP;
   }
 
   static const String basePort = '8000';
 
   // ── Derived base URLs ────────────────────────────────────────────────────
   static String get apiBase => 'http://$baseIP:$basePort/api/flutter/v1';
-  static String get wsBase  => 'ws://$baseIP:$basePort/api/v1/ws';
+  static String get wsBase => 'ws://$baseIP:$basePort/api/v1/ws';
   static String get uploadBase => 'http://$baseIP:$basePort/uploads';
 
   // ── Auth ─────────────────────────────────────────────────────────────────
