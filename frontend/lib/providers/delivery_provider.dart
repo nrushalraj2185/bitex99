@@ -10,6 +10,7 @@ import '../services/order_service.dart';
 import '../services/upload_service.dart';
 import '../services/ws_service.dart';
 import '../core/token_storage.dart';
+import '../core/local_storage.dart';
 import '../models/models.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -93,11 +94,16 @@ class DeliveryProvider extends ChangeNotifier {
       licenseImage = null;
     }
 
+    // Restore online state from local storage
+    _isOnline = LocalStorage.preferences.get('agent_online_$_currentAgentId', defaultValue: false) as bool;
+
     await _loadKYCData();
     notifyListeners();
     
     // Polling for available orders if approved and online
-    _startOrdersPolling();
+    if (_isOnline) {
+      _startOrdersPolling();
+    }
   }
 
   Timer? _pollingTimer;
@@ -414,9 +420,11 @@ class DeliveryProvider extends ChangeNotifier {
       );
       if (_isOnline) {
         _addNotification('You are now Online in $_currentCity');
+        LocalStorage.preferences.put('agent_online_$_currentAgentId', true);
         WsService.instance.connectPartnerOrders();
       } else {
         _addNotification('You are now Offline');
+        LocalStorage.preferences.put('agent_online_$_currentAgentId', false);
         _availableOrders = [];
       }
       notifyListeners();

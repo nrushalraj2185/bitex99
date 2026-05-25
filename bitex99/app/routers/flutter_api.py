@@ -1145,8 +1145,9 @@ async def flutter_mark_order_ready(
     body: dict[str, Any] | None = None,
     partner: RestaurantPartner = Depends(require_restaurant_partner),
     db: AsyncSession = Depends(get_db),
+    redis=Depends(redis_dep),
 ) -> dict:
-    result = await OrderManagementService(db).mark_ready(order_id, partner.restaurant_id)
+    result = await OrderManagementService(db).mark_ready(order_id, partner.restaurant_id, redis)
     order = await _load_order(db, _as_uuid(result["id"]))
     return await _order_flutter(db, order)
 

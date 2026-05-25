@@ -121,5 +121,7 @@ async def mark_ready(
     db: DB,
     partner: ApprovedRestaurant,
 ):
+    from app.redis_client import get_redis
+    redis = get_redis()
     svc = OrderManagementService(db)
-    return await svc.mark_ready(order_id, partner.restaurant_id)
+    return await svc.mark_ready(order_id, partner.restaurant_id, redis=redis)

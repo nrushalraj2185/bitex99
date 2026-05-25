@@ -109,7 +109,7 @@ async def require_approved_partner(
     current_user: User = Depends(get_current_user),
     partner: DeliveryPartner = Depends(require_partner_jwt)
 ) -> DeliveryPartner:
-    if current_user.partner_status != "KYC_APPROVED":
+    if current_user.partner_status not in ["KYC_APPROVED", "DOCS_APPROVED"]:
         raise HTTPException(
             status_code=403,
             detail={

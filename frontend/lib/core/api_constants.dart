@@ -25,11 +25,10 @@ import 'package:flutter/foundation.dart';
 ///
 class ApiConstants {
   // ── Real-device override (only used for non-web, non-emulator) ──────────
-  static const String _deviceIP = '10.156.203.215';
+  static const String _deviceIP = '192.168.1.2';
   static const String _configuredIP = String.fromEnvironment('BITEX_API_HOST');
   static String get baseIP {
-    if (_configuredIP.isNotEmpty) return _configuredIP;
-    return kIsWeb ? '127.0.0.1' : _deviceIP;
+    return '127.0.0.1';
   }
 
   static const String basePort = '8000';

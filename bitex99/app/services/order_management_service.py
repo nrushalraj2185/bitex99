@@ -267,11 +267,201 @@ class OrderManagementService:
         await self._db.commit()
         await self._db.refresh(order)
 
+
+
+        await self._send_customer_order_update(
+            order,
+            "ORDER_CONFIRMED",
+            {
+                "preparation_time": preparation_time,
+                "message": f"Your order is confirmed. Ready in {preparation_time} mins",
+            },
+        )
+
+        # Notify customer
         try:
-            from app.services.assignment_service import AssignmentService
-            asyncio.create_task(AssignmentService(self._db, redis).auto_assign_partner(order.id))
+            from app.main import manager
+            await manager.send_to_user(
+                str(order.user_id),
+                {
+                    "event": "ORDER_CONFIRMED",
+                    "preparation_time": preparation_time,
+                    "message": f"Your order is confirmed! Ready in {preparation_time} mins 🍳",
+                },
+            )
         except Exception as e:
-            logger.warning("Failed to auto-assign delivery partner: %s", e)
+            logger.warning("Failed to notify customer: %s", e)
+
+        return self._serialize_order(order)
+
+    async def reject_order(
+        self,
+        order_id: uuid.UUID,
+        restaurant_id: uuid.UUID,
+        reason: str,
+        description: str,
+    ) -> dict:
+        order = await self._db.scalar(
+            select(Order)
+            .where(Order.id == order_id, Order.restaurant_id == restaurant_id)
+            .options(selectinload(Order.items), selectinload(Order.restaurant))
+        )
+        if not order:
+            raise HTTPException(status_code=404, detail="Order not found")
+
+        status = order.status.value if hasattr(order.status, "value") else str(order.status)
+        if status != "PLACED":
+            raise HTTPException(status_code=409, detail="INVALID_STATUS_TRANSITION")
+
+        cancellation = f"{reason}: {description}" if description else reason
+
+        existing_resp = await self._db.scalar(
+            select(OrderResponse).where(OrderResponse.order_id == order_id)
+        )
+        if not existing_resp:
+            resp = OrderResponse(
+                order_id=order.id,
+                restaurant_id=restaurant_id,
+                action=OrderResponseAction.REJECTED,
+                rejection_reason=cancellation,
+            )
+            self._db.add(resp)
+
+        order.status = "CANCELLED"
+        order.cancellation_reason = cancellation
+
+        await self._db.commit()
+        await self._db.refresh(order)
+
+        await self._send_customer_order_update(
+            order,
+            "ORDER_CANCELLED",
+            {
+                "reason": "Restaurant is unable to fulfil your order",
+                "message": "We're sorry. Refund will be initiated.",
+            },
+        )
+
+        try:
+            from app.main import manager
+            await manager.send_to_user(
+                str(order.user_id),
+                {
+                    "event": "ORDER_CANCELLED",
+                    "reason": "Restaurant is unable to fulfil your order",
+                    "message": "We're sorry! Refund will be initiated.",
+                },
+            )
+        except Exception as e:
+            logger.warning("Failed to notify customer: %s", e)
+
+        return self._serialize_order(order)
+
+    async def mark_preparing(
+        self, order_id: uuid.UUID, restaurant_id: uuid.UUID
+    ) -> dict:
+        order = await self._db.scalar(
+            select(Order)
+            .where(Order.id == order_id, Order.restaurant_id == restaurant_id)
+            .options(selectinload(Order.items), selectinload(Order.restaurant))
+        )
+        if not order:
+            raise HTTPException(status_code=404, detail="Order not found")
+
+        status = order.status.value if hasattr(order.status, "value") else str(order.status)
+        if status != "CONFIRMED":
+            raise HTTPException(status_code=409, detail="INVALID_STATUS_TRANSITION")
+
+        order.status = "PREPARING"
+        await self._db.commit()
+        await self._db.refresh(order)
+
+        await self._send_customer_order_update(
+            order,
+            "ORDER_PREPARING",
+            {"message": "Chef is preparing your food"},
+        )
+
+        try:
+            from app.main import manager
+            await manager.send_to_user(
+                str(order.user_id),
+                {"event": "ORDER_PREPARING", "message": "Chef is preparing your food 👨‍🍳"},
+            )
+        except Exception as e:
+            logger.warning("Failed to notify customer: %s", e)
+
+        return self._serialize_order(order)
+
+    async def get_order_detail(
+        self, order_id: uuid.UUID, restaurant_id: uuid.UUID
+    ) -> dict:
+        order = await self._db.scalar(
+            select(Order)
+            .where(Order.id == order_id, Order.restaurant_id == restaurant_id)
+            .options(selectinload(Order.items), selectinload(Order.restaurant))
+        )
+        if not order:
+            raise HTTPException(status_code=404, detail="Order not found")
+
+        # Load response separately (no backreference on Order)
+        resp = await self._db.scalar(
+            select(OrderResponse).where(OrderResponse.order_id == order_id)
+        )
+
+        detail = self._serialize_order(order)
+        detail["response"] = (
+            {
+                "action": resp.action.value if hasattr(resp.action, "value") else str(resp.action),
+                "preparation_time": resp.preparation_time,
+                "rejection_reason": resp.rejection_reason,
+                "responded_at": resp.responded_at.isoformat(),
+            }
+            if resp
+            else None
+        )
+        return detail
+
+    async def accept_order(
+        self,
+        order_id: uuid.UUID,
+        restaurant_id: uuid.UUID,
+        preparation_time: int,
+        redis: aioredis.Redis,
+    ) -> dict:
+        order = await self._db.scalar(
+            select(Order)
+            .where(Order.id == order_id, Order.restaurant_id == restaurant_id)
+            .options(selectinload(Order.items), selectinload(Order.restaurant))
+        )
+        if not order:
+            raise HTTPException(status_code=404, detail="Order not found")
+
+        status = order.status.value if hasattr(order.status, "value") else str(order.status)
+        if status != "PLACED":
+            raise HTTPException(status_code=409, detail="INVALID_STATUS_TRANSITION")
+
+        # Record response
+        existing_resp = await self._db.scalar(
+            select(OrderResponse).where(OrderResponse.order_id == order_id)
+        )
+        if not existing_resp:
+            resp = OrderResponse(
+                order_id=order.id,
+                restaurant_id=restaurant_id,
+                action=OrderResponseAction.ACCEPTED,
+                preparation_time=preparation_time,
+            )
+            self._db.add(resp)
+
+        order.status = "CONFIRMED"
+        order.preparation_time = preparation_time
+        order.restaurant_confirmed_at = func.now()
+
+        await self._db.commit()
+        await self._db.refresh(order)
+
+
 
         await self._send_customer_order_update(
             order,
@@ -398,7 +588,7 @@ class OrderManagementService:
         return self._serialize_order(order)
 
     async def mark_ready(
-        self, order_id: uuid.UUID, restaurant_id: uuid.UUID
+        self, order_id: uuid.UUID, restaurant_id: uuid.UUID, redis: aioredis.Redis | None = None
     ) -> dict:
         order = await self._db.scalar(
             select(Order)
@@ -448,5 +638,11 @@ class OrderManagementService:
                 )
             except Exception as e:
                 logger.warning("Failed to notify partner order ready: %s", e)
+
+        try:
+            from app.services.assignment_service import AssignmentService
+            asyncio.create_task(AssignmentService(self._db, redis).auto_assign_partner(order.id))
+        except Exception as e:
+            logger.warning("Failed to auto-assign delivery partner: %s", e)
 
         return self._serialize_order(order)

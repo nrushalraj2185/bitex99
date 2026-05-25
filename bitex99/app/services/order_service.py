@@ -381,6 +381,25 @@ class OrderService:
 
         await self._db.execute(delete(CartItem).where(CartItem.user_id == user_id))
         await self._db.flush()
+        
+        # Notify restaurant and start auto-reject timeout for each order
+        async def _notify_and_timeout(oid: uuid.UUID, rid: uuid.UUID):
+            await asyncio.sleep(0.5)
+            try:
+                from app.utils.notification_service import notify_restaurant_new_order, auto_reject_timeout
+                from app.database import AsyncSessionLocal
+                async with AsyncSessionLocal() as session:
+                    fresh_order = await session.get(Order, oid)
+                    if fresh_order is not None:
+                        await notify_restaurant_new_order(rid, fresh_order, session)
+                        await auto_reject_timeout(oid, rid, session)
+            except Exception as e:
+                import logging
+                logging.getLogger(__name__).warning("notify/timeout failed: %s", e)
+
+        for oid, rid in zip(created_ids, restaurant_ids):
+            asyncio.create_task(_notify_and_timeout(oid, rid))
+
         return [await self.get_order(user_id, order_id) for order_id in created_ids]
 
     async def update_status(

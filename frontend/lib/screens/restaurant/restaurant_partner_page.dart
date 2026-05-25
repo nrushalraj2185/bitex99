@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'dart:typed_data';
+
 import 'dart:async';
 import 'dart:ui';
 import 'package:image_picker/image_picker.dart';
@@ -157,11 +157,11 @@ class PartnerFormProvider extends ChangeNotifier {
       isSubmitted = true;
       notifyListeners();
       
-      // Navigate to waiting screen using pushReplacement so they can't go back to the form easily
+      // Navigate directly to the dashboard after successful registration
       if (context.mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => RestaurantWaitingScreen(restaurant: newRestaurant)),
+          MaterialPageRoute(builder: (_) => const RestaurantMain(initialIndex: 0)),
         );
       }
       return true;
@@ -201,14 +201,6 @@ class PartnerFormProvider extends ChangeNotifier {
     notifyListeners();
   }
 }
-
-// ─────────────────────────────────────────────────────────
-// CONSTANTS
-// ─────────────────────────────────────────────────────────
-const _zomato = Color(0xFFEF3F2F);
-const _zomaLight = Color(0xFFFEECEB);
-const _grey = Color(0xFF777777);
-const _border = Color(0xFFE5E5E5);
 
 // ─────────────────────────────────────────────────────────
 // MAIN SCREEN
@@ -317,8 +309,8 @@ class _HeroSection extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFFEF3F2F).withOpacity(0.38),
-                    const Color(0xFFEF3F2F).withOpacity(0),
+                    const Color(0xFFEF3F2F).withAlpha(97),
+                    const Color(0xFFEF3F2F).withAlpha(0),
                   ],
                 ),
               ),
@@ -335,8 +327,8 @@ class _HeroSection extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    Colors.white.withOpacity(0.08),
-                    Colors.white.withOpacity(0),
+                    Colors.white.withAlpha(20),
+                    Colors.white.withAlpha(0),
                   ],
                 ),
               ),
@@ -359,9 +351,9 @@ class _HeroSection extends StatelessWidget {
                         padding: EdgeInsets.symmetric(
                             horizontal: R.wp(3.5), vertical: R.hp(1.0)),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.12),
+                          color: Colors.white.withAlpha(30),
                           borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: Colors.white.withOpacity(0.14)),
+                          border: Border.all(color: Colors.white.withAlpha(36)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -386,9 +378,9 @@ class _HeroSection extends StatelessWidget {
                   padding: EdgeInsets.symmetric(
                       horizontal: R.wp(3.2), vertical: R.hp(1.0)),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEF3F2F).withOpacity(0.18),
+                    color: const Color(0xFFEF3F2F).withAlpha(46),
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: const Color(0xFFEF3F2F).withOpacity(0.28)),
+                    border: Border.all(color: const Color(0xFFEF3F2F).withAlpha(71)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -420,7 +412,7 @@ class _HeroSection extends StatelessWidget {
                 Text(
                   'Grow your restaurant business with online orders, local reach, and smart delivery support.',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.78),
+                    color: Colors.white.withAlpha(199),
                     fontSize: R.sp(3.8),
                     height: 1.5,
                   ),
@@ -454,9 +446,9 @@ class _HeroSection extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: R.wp(2.0), vertical: R.hp(1.5)),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.10),
+            color: Colors.white.withAlpha(25),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: Colors.white.withOpacity(0.10)),
+            border: Border.all(color: Colors.white.withAlpha(25)),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -474,7 +466,7 @@ class _HeroSection extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.68),
+                  color: Colors.white.withAlpha(173),
                   fontSize: R.sp(2.6),
                   fontWeight: FontWeight.w600,
                 ),
@@ -507,7 +499,7 @@ class _StepperHeader extends StatelessWidget {
         borderRadius: BorderRadius.circular(24.0),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withAlpha(20),
             blurRadius: 24.0,
             offset: const Offset(0, 10.0),
           ),
@@ -842,7 +834,7 @@ class _Step2State extends State<_Step2> {
                           child: Text(c),
                         ),
                       )
-                      .toList(),
+                      .toList() as List<PopupMenuEntry<String>>,
                   child: Container(
                     width: double.infinity,
                     constraints: BoxConstraints(minHeight: R.hp(6.0)),
@@ -1043,7 +1035,7 @@ class _Step3 extends StatelessWidget {
                   )
                 : CustomPaint(
                     painter: _DashedBorderPainter(
-                      color: const Color(0xFFEF3F2F).withOpacity(0.38),
+                      color: const Color(0xFFEF3F2F).withAlpha(97),
                       radius: 22.0,
                       strokeWidth: 1.5,
                     ),

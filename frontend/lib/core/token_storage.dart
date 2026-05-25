@@ -1,6 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// Secure JWT token storage — replaces FirebaseAuth credential persistence.
+const _kLocalToken = 'LOCAL_SESSION';
 class TokenStorage {
   static const _storage = FlutterSecureStorage();
   static const _tokenKey = 'bitex_token';
@@ -70,5 +71,11 @@ class TokenStorage {
   static Future<bool> hasToken() async {
     final token = await getToken();
     return token != null && token.isNotEmpty;
+  }
+
+  // Helper to check if app is in local mode (offline or using local session token)
+  static Future<bool> isLocalMode() async {
+    final token = await getToken();
+    return token == _kLocalToken;
   }
 }

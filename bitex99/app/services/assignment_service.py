@@ -301,6 +301,7 @@ class AssignmentService:
             "Order %s assigned to partner %s (fe_id=%s, distance=%.2f km, OTP=%s)",
             order_id, nearest.id, nearest.fe_id, nearest.distance_km, otp_code,
         )
+        print(f"\n[DELIVERY OTP] Order {order_id} assigned to partner {nearest.id} with OTP={otp_code}\n", flush=True)
 
         # Step 12: Schedule timeout handler
         asyncio.create_task(

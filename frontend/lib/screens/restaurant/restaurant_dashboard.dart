@@ -1,10 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/responsive.dart';
-import '../../providers/user_provider.dart';
+import '../../providers/auth_provider.dart';
+import '../../providers/restaurant_orders_provider.dart';
 import '../../services/restaurant_service.dart';
 import '../../services/order_service.dart';
 import '../../services/menu_service.dart';
@@ -14,11 +15,11 @@ import '../../widgets/order_notification_banner.dart';
 import '../onboarding/login_screen.dart';
 import '../../core/token_storage.dart';
 
-class RestaurantDashboard extends StatefulWidget {
+class RestaurantDashboard extends ConsumerStatefulWidget {
   const RestaurantDashboard({super.key});
 
   @override
-  State<RestaurantDashboard> createState() => _RestaurantDashboardState();
+  ConsumerState<RestaurantDashboard> createState() => _RestaurantDashboardState();
 }
 
 class _IncomingOrderCard extends StatefulWidget {
@@ -301,15 +302,11 @@ class _IncomingOrderCardState extends State<_IncomingOrderCard>
   }
 }
 
-class _RestaurantDashboardState extends State<RestaurantDashboard> {
-  StreamSubscription<Map<String, dynamic>>? _wsSub;
-  List<OrderModel> _orders = [];
-  final List<OrderModel> _incomingOrders = [];
+class _RestaurantDashboardState extends ConsumerState<RestaurantDashboard> {
   RestaurantModel? _restaurant;
   bool _isLoading = true;
   int _selectedPrepTime = 20;
   int _menuItemsCount = 0;
-  bool _isMockData = false;
 
   static bool _wsStarted = false;
 
@@ -323,156 +320,34 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
     }
   }
 
-  List<OrderModel> _getMockOrders() {
-    final now = DateTime.now();
-    return [
-      OrderModel(
-        id: "BX1024",
-        customerId: "Rahul",
-        restaurantId: "mock-res",
-        town: "Hyderabad",
-        items: [
-          {"name": "Chicken Biryani", "quantity": 1, "price": 229.0},
-          {"name": "Coke", "quantity": 1, "price": 60.0}
-        ],
-        orderItems: [
-          OrderItemModel(itemId: "m1", name: "Chicken Biryani", quantity: 1, price: 229.0, totalPrice: 229.0),
-          OrderItemModel(itemId: "m6", name: "Coke", quantity: 1, price: 60.0, totalPrice: 60.0),
-        ],
-        totalAmount: 289.0,
-        paymentMethod: "Paid Online",
-        landmark: "Near Metro",
-        status: "confirmed",
-        createdAt: now.subtract(const Duration(minutes: 2)),
-      ),
-      OrderModel(
-        id: "BX1025",
-        customerId: "Ananya",
-        restaurantId: "mock-res",
-        town: "Hyderabad",
-        items: [
-          {"name": "Masala Dosa", "quantity": 2, "price": 89.0},
-          {"name": "Filter Coffee", "quantity": 1, "price": 35.0}
-        ],
-        orderItems: [
-          OrderItemModel(itemId: "m3", name: "Masala Dosa", quantity: 2, price: 89.0, totalPrice: 178.0),
-          OrderItemModel(itemId: "m7", name: "Filter Coffee", quantity: 1, price: 35.0, totalPrice: 35.0),
-        ],
-        totalAmount: 213.0,
-        paymentMethod: "COD",
-        landmark: "Apt 4B",
-        status: "preparing",
-        createdAt: now.subtract(const Duration(minutes: 5)),
-      ),
-      OrderModel(
-        id: "BX1026",
-        customerId: "Kiran",
-        restaurantId: "mock-res",
-        town: "Hyderabad",
-        items: [
-          {"name": "Paneer Butter Masala", "quantity": 1, "price": 199.0},
-          {"name": "Butter Naan", "quantity": 3, "price": 46.0}
-        ],
-        orderItems: [
-          OrderItemModel(itemId: "m4", name: "Paneer Butter Masala", quantity: 1, price: 199.0, totalPrice: 199.0),
-          OrderItemModel(itemId: "m8", name: "Butter Naan", quantity: 3, price: 46.0, totalPrice: 138.0),
-        ],
-        totalAmount: 337.0,
-        paymentMethod: "Paid Online",
-        landmark: "Gachibowli",
-        status: "pickup_ready",
-        createdAt: now.subtract(const Duration(minutes: 8)),
-      ),
-    ];
-  }
+
 
   Future<void> _initWs() async {
-    final role = await TokenStorage.getRole();
-    debugPrint('RestaurantDashboard: initWs role=$role');
-    if (role != 'RESTAURANT_PARTNER' && role != 'restaurant') {
-      debugPrint('RestaurantDashboard: skipping WS — wrong role $role');
-      return;
-    }
-    WsService.instance.connectRestaurantOrders();
-    _wsSub = WsService.instance.restaurantOrderStream.listen(_handleWsEvent);
+    // Handled by provider now
   }
 
   @override
   void dispose() {
-    _wsSub?.cancel();
-    WsService.instance.disconnectRestaurantOrders();
     super.dispose();
   }
 
   void _handleWsEvent(Map<String, dynamic> event) {
-    final type = (event['type'] ?? event['event'] ?? '').toString();
-    if (event['orders'] is List) {
-      final orders = (event['orders'] as List)
-          .whereType<Map>()
-          .map((item) => OrderModel.fromJson(Map<String, dynamic>.from(item)))
-          .where((order) => order.id.isNotEmpty)
-          .toList();
-      if (orders.isEmpty || !mounted) return;
-      setState(() {
-        _isMockData = false;
-        for (final order in orders) {
-          _orders.removeWhere((item) => item.id == order.id);
-          _orders.insert(0, order);
-          if (order.status == 'received') {
-            _incomingOrders.removeWhere((item) => item.id == order.id);
-            _incomingOrders.insert(0, order);
-          }
-        }
-      });
-      return;
-    }
-    final data = event['order'] ?? event['data'] ?? event;
-    if (data is! Map) return;
-    final order = OrderModel.fromJson(Map<String, dynamic>.from(data));
-    if (order.id.isEmpty) return;
-    HapticFeedback.mediumImpact();
-    if (!mounted) return;
-    setState(() {
-      _isMockData = false;
-      _orders.removeWhere((item) => item.id == order.id);
-      _orders.insert(0, order);
-      if (type == 'NEW_ORDER' || order.status == 'received') {
-        _incomingOrders.removeWhere((item) => item.id == order.id);
-        _incomingOrders.insert(0, order);
-      }
-    });
-    if (type == 'NEW_ORDER') {
-      OrderNotificationBanner.show(
-        context,
-        message: 'New order from ${order.customerId.isEmpty ? 'customer' : order.customerId}!',
-      );
-    }
+    // Handled by provider now
   }
 
   Future<void> _loadDashboard() async {
     try {
-      final userProv = Provider.of<UserProvider>(context, listen: false);
-      final restaurantId = userProv.phone;
+      final user = ref.read(authProvider).valueOrNull;
+      if (user == null) return;
+      final restaurantId = user.phone;
 
-      final orders = await OrderService().getOrdersForRestaurant(restaurantId);
+      // Mock data/service logic replacement
       final restaurant = await RestaurantService().getRestaurantById(restaurantId);
-      int itemsCount = 0;
-      try {
-        final menu = await MenuService().getMenuForRestaurant(restaurantId);
-        itemsCount = menu.length;
-      } catch (e) {
-        debugPrint('Failed to load menu items count: $e');
-      }
-      
+      final menuItems = await MenuService().getMenuForRestaurant(restaurantId);
+      final itemsCount = menuItems.length;
+
       if (mounted) {
         setState(() {
-          if (orders.isEmpty) {
-            _orders = _getMockOrders();
-            _isMockData = true;
-          } else {
-            _orders = orders;
-            _isMockData = false;
-          }
           _restaurant = restaurant;
           _menuItemsCount = itemsCount;
           _isLoading = false;
@@ -481,8 +356,6 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _orders = _getMockOrders();
-          _isMockData = true;
           _isLoading = false;
         });
       }
@@ -500,59 +373,8 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
       return;
     }
     debugPrint('Updating order $orderId to status $status');
-    
-    if (orderId.startsWith('BX')) {
-      setState(() {
-        final index = _orders.indexWhere((o) => o.id == orderId);
-        if (index != -1) {
-          final order = _orders[index];
-          _orders[index] = OrderModel(
-            id: order.id,
-            customerId: order.customerId,
-            restaurantId: order.restaurantId,
-            town: order.town,
-            items: order.items,
-            orderItems: order.orderItems,
-            totalAmount: order.totalAmount,
-            paymentMethod: order.paymentMethod,
-            landmark: order.landmark,
-            status: status,
-            pickupCode: order.pickupCode ?? "1234",
-            deliveryOtp: order.deliveryOtp,
-            createdAt: order.createdAt,
-            restaurantLatitude: order.restaurantLatitude,
-            restaurantLongitude: order.restaurantLongitude,
-            customerLatitude: order.customerLatitude,
-            customerLongitude: order.customerLongitude,
-            partnerLatitude: order.partnerLatitude,
-            partnerLongitude: order.partnerLongitude,
-            restaurantName: order.restaurantName,
-            restaurantAddress: order.restaurantAddress,
-            partnerName: order.partnerName,
-            partnerPhone: order.partnerPhone,
-            partnerVehicleNumber: order.partnerVehicleNumber,
-            partnerRating: order.partnerRating,
-            itemsTotal: order.itemsTotal,
-            deliveryFee: order.deliveryFee,
-            totalPaid: order.totalPaid,
-            estimatedMinutes: order.estimatedMinutes,
-          );
-        }
-      });
-      return;
-    }
     try {
-      if (status == 'confirmed') {
-        await OrderService().acceptRestaurantOrder(orderId, preparationTime: _selectedPrepTime);
-      } else if (status == 'cancelled') {
-        await OrderService().rejectRestaurantOrder(orderId);
-      } else if (status == 'preparing') {
-        await OrderService().markRestaurantPreparing(orderId);
-      } else if (status == 'pickup_ready') {
-        await OrderService().markRestaurantReady(orderId);
-      }
-      _incomingOrders.removeWhere((order) => order.id == orderId);
-      _loadDashboard(); // Refresh
+      await ref.read(restaurantOrdersProvider.notifier).updateOrderStatus(orderId, status, prepTime: _selectedPrepTime);
     } catch (e) {
       debugPrint('Order update failed for $orderId: $e');
       if (mounted) {
@@ -564,12 +386,16 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
   @override
   Widget build(BuildContext context) {
     R.init(context);
-    final userProv = Provider.of<UserProvider>(context);
-    final restaurantId = userProv.phone;
+    final user = ref.watch(authProvider).valueOrNull;
+    final restaurantId = user?.phone ?? '';
+    
+    final ordersAsync = ref.watch(restaurantOrdersProvider);
+    final orders = ordersAsync.valueOrNull ?? [];
+    final incomingOrders = orders.where((o) => o.status == 'received' || o.status == 'placed').toList();
     
     final isOpen = _restaurant?.isOpen ?? false;
 
-    if (_isLoading && _orders.isEmpty && _restaurant == null) {
+    if (_isLoading && _restaurant == null) {
       return const Scaffold(
         backgroundColor: Color(0xFF0F0F0F),
         body: Center(
@@ -582,16 +408,19 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
 
     // Calculate stats
     final today = DateTime.now();
-    final todayOrders = _orders.where((o) => o.createdAt.day == today.day && o.createdAt.month == today.month && o.createdAt.year == today.year).toList();
-    final revenue = todayOrders.where((o) => o.status == 'delivered').fold(0.0, (sum, o) => sum + o.totalAmount);
+    final todayOrders = orders.where((o) => o.createdAt.day == today.day && o.createdAt.month == today.month && o.createdAt.year == today.year).toList();
+    final todayRevenue = todayOrders.fold<double>(0.0, (sum, o) => sum + o.totalAmount);
     
-    // Filter active orders
-    final activeOrders = _orders.where((o) => o.status != 'delivered' && o.status != 'cancelled' && o.status != 'received').toList();
+    // Sort incoming orders
+    incomingOrders.sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
-    // Fallback/mock values if backend data is empty
-    final displayTodayOrders = _isMockData ? 8 : todayOrders.length;
-    final displayRevenue = _isMockData ? 3420.0 : revenue;
-    final displayMenuItems = _isMockData ? 18 : (_menuItemsCount == 0 ? 18 : _menuItemsCount);
+    // Filter active orders
+    final activeOrders = orders.where((o) => o.status != 'delivered' && o.status != 'cancelled' && o.status != 'received' && o.status != 'placed').toList();
+
+    // Actual values
+    final displayTodayOrders = todayOrders.length;
+    final displayRevenue = todayRevenue;
+    final displayMenuItems = _menuItemsCount;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
@@ -602,7 +431,7 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(userProv, _restaurant?.shopName, isOpen, restaurantId),
+              _buildHeader(user, _restaurant?.shopName, isOpen, restaurantId),
               Transform.translate(
                 offset: const Offset(0, -18),
                 child: Column(
@@ -610,7 +439,7 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
                   children: [
                     _buildStatsGrid(displayTodayOrders, displayRevenue, activeOrders.length, displayMenuItems),
                     const SizedBox(height: 16),
-                    if (_incomingOrders.isNotEmpty) ...[
+                    if (incomingOrders.isNotEmpty) ...[
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 18),
                         child: Text(
@@ -626,7 +455,7 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 18),
                         child: Column(
-                          children: _incomingOrders.map((order) => _IncomingOrderCard(
+                          children: incomingOrders.map((order) => _IncomingOrderCard(
                             order: order,
                             selectedPrepTime: _selectedPrepTime,
                             onPrepSelected: (value) => setState(() => _selectedPrepTime = value),
@@ -685,7 +514,7 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
     );
   }
 
-  Widget _buildHeader(UserProvider userProv, String? restaurantName, bool isOpen, String restaurantId) {
+  Widget _buildHeader(UserModel? userProv, String? restaurantName, bool isOpen, String restaurantId) {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
@@ -814,7 +643,7 @@ class _RestaurantDashboardState extends State<RestaurantDashboard> {
                       // Logout Button
                       GestureDetector(
                         onTap: () {
-                          userProv.logout();
+                          ref.read(authProvider.notifier).logout();
                           Navigator.pushAndRemoveUntil(
                             context,
                             MaterialPageRoute(builder: (_) => const LoginScreen(town: '')),

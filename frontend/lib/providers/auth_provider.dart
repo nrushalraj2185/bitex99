@@ -38,6 +38,10 @@ class AuthController extends AsyncNotifier<UserModel?> {
         await LocalStorage.auth.delete('user');
         return null;
       }
+      // Network/server error — keep the cached session alive
+      return state.valueOrNull;
+    } catch (_) {
+      // Any other error (local mode, parsing) — keep cached session
       return state.valueOrNull;
     }
   }
@@ -50,7 +54,7 @@ class AuthController extends AsyncNotifier<UserModel?> {
     String? town,
   }) async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
+    try {
       final user = await _service.signInWithOtp(
         phone: phone,
         otp: otp,
@@ -60,8 +64,11 @@ class AuthController extends AsyncNotifier<UserModel?> {
       );
       await LocalStorage.cacheUser(user.toJson());
       await LocalStorage.auth.put('user_json', jsonEncode(user.toJson()));
-      return user;
-    });
+      state = AsyncData(user);
+    } catch (e, stackTrace) {
+      state = AsyncError(e, stackTrace);
+      rethrow;
+    }
   }
 
   Future<void> logout() async {

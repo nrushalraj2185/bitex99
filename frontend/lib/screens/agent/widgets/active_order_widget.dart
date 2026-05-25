@@ -243,7 +243,7 @@ class ActiveOrderWidget extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      isPickup ? 'Pickup Address' : (order.landmark.isNotEmpty ? order.landmark : 'Drop Address'),
+                      isPickup ? (order.restaurantAddress.isNotEmpty ? order.restaurantAddress : 'Pickup Address') : (order.landmark.isNotEmpty ? order.landmark : 'Drop Address'),
                       style: TextStyle(fontSize: R.sp(3.5), color: Colors.grey.shade600),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

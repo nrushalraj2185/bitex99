@@ -32,7 +32,8 @@ class OTPService:
         otp = generate_otp()
         await self._store_otp(phone, otp)
         # In production replace this with an SMS gateway call
-        logger.info("📲  OTP for %s → %s", phone, otp)
+        logger.info("OTP for %s -> %s", phone, otp)
+        print(f"\n[OTP SERVICE] OTP for {phone} -> {otp}\n", flush=True)
         await self._increment_rate_counter(phone)
 
     async def verify_otp(self, phone: str, otp: str) -> bool:
